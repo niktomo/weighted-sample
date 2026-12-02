@@ -2,11 +2,11 @@
 
 [日本語版 README はこちら](README-ja.md)
 
-Weighted random sampling for PHP 8.2+.
+Weighted random sampling for PHP 8.3+.
 Two pool types cover the most common use cases: repeatable draws and box-gacha style limited inventory.
 
 [![CI](https://github.com/niktomo/weighted-sample/actions/workflows/ci.yml/badge.svg)](https://github.com/niktomo/weighted-sample/actions/workflows/ci.yml)
-[![PHP](https://img.shields.io/badge/PHP-8.2%2B-blue)](https://www.php.net)
+[![PHP](https://img.shields.io/badge/PHP-8.3%2B-blue)](https://www.php.net)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 ---
@@ -626,7 +626,7 @@ carry the item type through static analysis.
 
 ## Requirements
 
-- PHP 8.2+
+- PHP 8.3+
 - No runtime dependencies
 
 ## License

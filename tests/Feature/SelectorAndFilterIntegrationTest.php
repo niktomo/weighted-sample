@@ -91,7 +91,7 @@ class SelectorAndFilterIntegrationTest extends TestCase
             $seqA = [$poolA->draw()['id'], $poolA->draw()['id'], $poolA->draw()['id']];
             $seqB = [$poolB->draw()['id'], $poolB->draw()['id'], $poolB->draw()['id']];
 
-            $this->assertSame($seqA, $seqB, get_class($factory) . ': 同じシードで同一の抽選列が得られること');
+            $this->assertSame($seqA, $seqB, $factory::class . ': 同じシードで同一の抽選列が得られること');
         }
     }
 

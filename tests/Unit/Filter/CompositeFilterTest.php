@@ -64,6 +64,7 @@ class CompositeFilterTest extends TestCase
     {
         // Arrange
         $alwaysReject = new class () implements ItemFilterInterface {
+            #[\Override]
             public function accepts(mixed $item, int $weight): bool
             {
                 return false;
@@ -79,6 +80,7 @@ class CompositeFilterTest extends TestCase
     {
         // Arrange
         $alwaysReject = new class () implements ItemFilterInterface {
+            #[\Override]
             public function accepts(mixed $item, int $weight): bool
             {
                 return false;
@@ -119,6 +121,7 @@ class CompositeFilterTest extends TestCase
     {
         // Arrange
         $alwaysReject = new class () implements ItemFilterInterface {
+            #[\Override]
             public function accepts(mixed $item, int $weight): bool
             {
                 return false;
@@ -134,6 +137,7 @@ class CompositeFilterTest extends TestCase
     {
         // Arrange — 1つ目が false を返したら2つ目の throw に到達しないこと
         $alwaysReject = new class () implements ItemFilterInterface {
+            #[\Override]
             public function accepts(mixed $item, int $weight): bool
             {
                 return false;
@@ -159,6 +163,7 @@ class CompositeFilterTest extends TestCase
     {
         // Arrange — ItemFilterInterface のみ実装（CountedItemFilterInterface は未実装）のフィルター
         $weightOnlyFilter = new class () implements ItemFilterInterface {
+            #[\Override]
             public function accepts(mixed $item, int $weight): bool
             {
                 return $weight > 5;
@@ -176,11 +181,13 @@ class CompositeFilterTest extends TestCase
         // Arrange — accepts() は常に true だが acceptsWithCount() は count > 5 のときのみ true を返すフィルター
         // このテストにより「CountedItemFilterInterface 実装フィルターに対して acceptsWithCount() が呼ばれる」ことを証明する
         $countGatedFilter = new class () implements CountedItemFilterInterface {
+            #[\Override]
             public function accepts(mixed $item, int $weight): bool
             {
                 return true; // weight だけ見れば常に通過
             }
 
+            #[\Override]
             public function acceptsWithCount(mixed $item, int $weight, int $count): bool
             {
                 return $count > 5; // count が 5 超のときのみ通過
@@ -203,17 +210,20 @@ class CompositeFilterTest extends TestCase
     {
         // Arrange — CountedItemFilterInterface + ItemFilterInterface を混在させる
         $countGatedFilter = new class () implements CountedItemFilterInterface {
+            #[\Override]
             public function accepts(mixed $item, int $weight): bool
             {
                 return true;
             }
 
+            #[\Override]
             public function acceptsWithCount(mixed $item, int $weight, int $count): bool
             {
                 return $count > 0;
             }
         };
         $weightGatedFilter = new class () implements ItemFilterInterface {
+            #[\Override]
             public function accepts(mixed $item, int $weight): bool
             {
                 return $weight > 0;

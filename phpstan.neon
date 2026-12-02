@@ -6,3 +6,4 @@ parameters:
     reportUnmatchedIgnoredErrors: true
     parallel:
         maximumNumberOfProcesses: 1
+    checkMissingOverrideMethodAttribute: true

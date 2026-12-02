@@ -15,6 +15,7 @@ use InvalidArgumentException;
  */
 final readonly class StrictValueFilter implements CountedItemFilterInterface
 {
+    #[\Override]
     public function accepts(mixed $item, int $weight): bool
     {
         if ($weight <= 0) {
@@ -24,6 +25,7 @@ final readonly class StrictValueFilter implements CountedItemFilterInterface
         return true;
     }
 
+    #[\Override]
     public function acceptsWithCount(mixed $item, int $weight, int $count): bool
     {
         $this->accepts($item, $weight);

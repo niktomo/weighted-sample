@@ -19,6 +19,7 @@ final readonly class FenwickTreeSelectorFactory implements SelectorFactoryInterf
     /**
      * @param list<int> $weights
      */
+    #[\Override]
     public function create(array $weights): SelectorInterface
     {
         return FenwickTreeSelector::build($weights);

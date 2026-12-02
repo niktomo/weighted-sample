@@ -2,11 +2,11 @@
 
 [English README](README.md)
 
-PHP 8.2+ 向け重み付きランダムサンプリングライブラリ。
+PHP 8.3+ 向け重み付きランダムサンプリングライブラリ。
 繰り返し抽選・ボックスガチャの2つのプール型をサポートします。
 
 [![CI](https://github.com/niktomo/weighted-sample/actions/workflows/ci.yml/badge.svg)](https://github.com/niktomo/weighted-sample/actions/workflows/ci.yml)
-[![PHP](https://img.shields.io/badge/PHP-8.2%2B-blue)](https://www.php.net)
+[![PHP](https://img.shields.io/badge/PHP-8.3%2B-blue)](https://www.php.net)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 ---
@@ -619,7 +619,7 @@ $item = $pool->draw(); // PHPStan は array{name: string, weight: int} と推論
 
 ## 要件
 
-- PHP 8.2+
+- PHP 8.3+
 - 実行時依存なし
 
 ## ライセンス

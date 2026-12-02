@@ -14,11 +14,12 @@ trait RandomizerHelpers
      */
     private function fixedRandomizer(int $value): RandomizerInterface
     {
-        return new class ($value) implements RandomizerInterface {
-            public function __construct(private readonly int $value)
+        return new readonly class ($value) implements RandomizerInterface {
+            public function __construct(private int $value)
             {
             }
 
+            #[\Override]
             public function next(int $max): int
             {
                 return min($this->value, $max - 1);

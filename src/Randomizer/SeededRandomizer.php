@@ -38,7 +38,7 @@ use Random\Randomizer;
 final readonly class SeededRandomizer implements RandomizerInterface
 {
     /** Maximum seed value: 2^32 − 1 (unsigned 32-bit). */
-    private const MAX_SEED = 4_294_967_295;
+    private const int MAX_SEED = 4_294_967_295;
 
     private Randomizer $randomizer;
 
@@ -57,6 +57,7 @@ final readonly class SeededRandomizer implements RandomizerInterface
         $this->randomizer = new Randomizer(new Mt19937($seed));
     }
 
+    #[\Override]
     public function next(int $max): int
     {
         if ($max <= 0) {

@@ -98,6 +98,7 @@ final class BoxPool implements ExhaustiblePoolInterface
      * @return T
      * @throws EmptyPoolException
      */
+    #[\Override]
     public function draw(): mixed
     {
         if ($this->builder->totalWeight() === 0) {
@@ -120,6 +121,7 @@ final class BoxPool implements ExhaustiblePoolInterface
     /**
      * @return list<T>
      */
+    #[\Override]
     public function drawMany(int $count): array
     {
         if ($count < 0) {
@@ -139,6 +141,7 @@ final class BoxPool implements ExhaustiblePoolInterface
         return $results;
     }
 
+    #[\Override]
     public function isEmpty(): bool
     {
         return $this->builder->totalWeight() === 0;

@@ -15,15 +15,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # PHPUnit 12.5+ requires PHP 8.3+
-          - php: '8.2'
-            phpunit: '^11.5'
           - php: '8.3'
-            phpunit: '^12.0'
           - php: '8.4'
-            phpunit: '^12.0'
           - php: '8.5'
-            phpunit: '^12.0'
 
     name: PHP ${{ matrix.php }}
 
@@ -40,10 +34,7 @@ jobs:
           coverage: ${{ matrix.php == '8.4' && 'xdebug' || 'none' }}
 
       - name: Install dependencies
-        run: |
-          composer require --dev "phpunit/phpunit:${{ matrix.phpunit }}" \
-            --no-interaction --no-update
-          composer update --prefer-dist --no-interaction
+        run: composer update --prefer-dist --no-interaction
 
       - name: Run Pint
         run: vendor/bin/pint --test

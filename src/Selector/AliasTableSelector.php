@@ -174,6 +174,7 @@ final readonly class AliasTableSelector implements SelectorInterface
         return new self($weights);
     }
 
+    #[\Override]
     public function pick(RandomizerInterface $randomizer): int
     {
         $random    = $randomizer->next($this->count * $this->total);

@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.0.0] - Unreleased
+
+### Changed (BREAKING)
+- Minimum PHP version raised from 8.2 to **8.3**. Users on PHP 8.2 should stay on `^3.0`. Public API and draw behaviour are unchanged.
+
+### Changed
+- `SeededRandomizer::MAX_SEED` now declares its type (`private const int`), a PHP 8.3 feature.
+- Methods that implement an interface or override a parent method carry `#[\Override]`. PHPStan's `checkMissingOverrideMethodAttribute` is enabled so a missing attribute fails CI.
+- `FenwickTreeSelector`: `$size` and `$highBit`, which are fixed after construction, are now `readonly`.
+- Tests: anonymous test doubles use `readonly class` (PHP 8.3) and `$object::class` instead of `get_class()`.
+- CI matrix drops PHP 8.2 and its PHPUnit 11.5 pin; PHP 8.3 / 8.4 / 8.5 all use the PHPUnit version from `composer.json`.
+- README (en/ja) and the `composer.json` description now say PHP 8.3+.
+
 ## [3.0.1] - 2026-04-15
 
 ### Changed

@@ -13,11 +13,13 @@ namespace WeightedSample\Filter;
  */
 final readonly class PositiveValueFilter implements CountedItemFilterInterface
 {
+    #[\Override]
     public function accepts(mixed $item, int $weight): bool
     {
         return $weight > 0;
     }
 
+    #[\Override]
     public function acceptsWithCount(mixed $item, int $weight, int $count): bool
     {
         return $weight > 0 && $count > 0;

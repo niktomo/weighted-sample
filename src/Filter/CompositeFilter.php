@@ -29,6 +29,7 @@ final readonly class CompositeFilter implements CountedItemFilterInterface
     {
     }
 
+    #[\Override]
     public function accepts(mixed $item, int $weight): bool
     {
         foreach ($this->filters as $filter) {
@@ -40,6 +41,7 @@ final readonly class CompositeFilter implements CountedItemFilterInterface
         return true;
     }
 
+    #[\Override]
     public function acceptsWithCount(mixed $item, int $weight, int $count): bool
     {
         foreach ($this->filters as $filter) {

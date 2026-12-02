@@ -18,6 +18,7 @@ final readonly class AliasTableSelectorFactory implements SelectorFactoryInterfa
     /**
      * @param list<int> $weights
      */
+    #[\Override]
     public function create(array $weights): SelectorInterface
     {
         return AliasTableSelector::build($weights);

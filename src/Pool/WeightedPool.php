@@ -78,6 +78,7 @@ final readonly class WeightedPool implements PoolInterface
      *
      * @return T
      */
+    #[\Override]
     public function draw(): mixed
     {
         $selectedIndex = $this->selector->pick($this->randomizer);

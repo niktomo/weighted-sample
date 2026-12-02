@@ -22,6 +22,7 @@ final class SequenceRandomizer implements RandomizerInterface
     {
     }
 
+    #[\Override]
     public function next(int $max): int
     {
         if (!isset($this->values[$this->position])) {

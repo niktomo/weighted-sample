@@ -24,6 +24,7 @@ final readonly class RebuildSelectorBundleFactory implements SelectorBundleFacto
     /**
      * @param list<int> $weights
      */
+    #[\Override]
     public function create(array $weights): SelectorBuilderInterface
     {
         return new RebuildSelectorBuilder($this->selectorFactory, $weights);

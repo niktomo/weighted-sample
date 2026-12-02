@@ -98,11 +98,12 @@ class MappedSelectorTest extends TestCase
 
     private function fixedSelector(int $compactIndex): SelectorInterface
     {
-        return new class ($compactIndex) implements SelectorInterface {
-            public function __construct(private readonly int $compactIndex)
+        return new readonly class ($compactIndex) implements SelectorInterface {
+            public function __construct(private int $compactIndex)
             {
             }
 
+            #[\Override]
             public function pick(RandomizerInterface $randomizer): int
             {
                 return $this->compactIndex;
@@ -113,6 +114,7 @@ class MappedSelectorTest extends TestCase
     private function dummyRandomizer(): RandomizerInterface
     {
         return new class () implements RandomizerInterface {
+            #[\Override]
             public function next(int $max): int
             {
                 return 0;

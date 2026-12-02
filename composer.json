@@ -1,6 +1,6 @@
 {
     "name": "niktomo/weighted-sample",
-    "description": "Weighted random sampling for PHP 8.2+. Supports repeatable draws (WeightedPool) and box-gacha limited inventory (BoxPool) with alias-method O(1) picking and cryptographically secure randomness by default.",
+    "description": "Weighted random sampling for PHP 8.3+. Supports repeatable draws (WeightedPool) and box-gacha limited inventory (BoxPool) with alias-method O(1) picking and cryptographically secure randomness by default.",
     "keywords": ["weighted", "random", "sample", "gacha", "box-gacha", "lottery", "raffle", "probability", "selection", "alias-method", "walker-alias", "weighted-shuffle", "cryptographically-secure"],
     "homepage": "https://github.com/niktomo/weighted-sample",
     "authors": [
@@ -12,7 +12,7 @@
     "type": "library",
     "license": "MIT",
     "require": {
-        "php": "^8.2"
+        "php": "^8.3"
     },
     "require-dev": {
         "phpunit/phpunit": "^12.0",
