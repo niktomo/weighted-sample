@@ -1,0 +1,27 @@
+# 層の境界を CI で守る（vendor/bin/deptrac analyse）。
+# Core（抽選のアルゴリズム・乱数・組み立て）は Pool 側を参照しない。Pool 側は Core を使ってよい。
+# 新しい名前空間は既定で Core に入るので、Pool 側に置くものは下の正規表現に足す。
+deptrac:
+  paths:
+    - ./src
+
+  layers:
+    - name: Pool
+      collectors:
+        - type: classNameRegex
+          value: '#^WeightedSample\\(Pool|Filter|Exception)\\#'
+
+    - name: Core
+      collectors:
+        - type: bool
+          must:
+            - type: classNameRegex
+              value: '#^WeightedSample\\#'
+          must_not:
+            - type: classNameRegex
+              value: '#^WeightedSample\\(Pool|Filter|Exception)\\#'
+
+  ruleset:
+    Core: ~
+    Pool:
+      - Core

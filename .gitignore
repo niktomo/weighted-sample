@@ -3,6 +3,7 @@ CLAUDE.md
 /composer.lock
 /.phpunit.cache
 /.phpunit.result.cache
+/.deptrac.cache
 .claude/
 
 # IDE
