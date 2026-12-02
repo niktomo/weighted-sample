@@ -9,10 +9,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 use WeightedSample\Filter\StrictValueFilter;
-use WeightedSample\Pool\PoolInterface;
 use WeightedSample\Pool\WeightedPool;
 use WeightedSample\Selector\AliasTableSelectorFactory;
-use WeightedSample\SelectorFactoryInterface;
 use WeightedSample\Tests\Support\RandomizerHelpers;
 
 class WeightedPoolTest extends TestCase
@@ -22,19 +20,6 @@ class WeightedPoolTest extends TestCase
     // -------------------------------------------------------------------------
     // 構築
     // -------------------------------------------------------------------------
-
-    public function test_of_creates_instance(): void
-    {
-        // Arrange & Act
-        $pool = WeightedPool::of(
-            [['name' => 'A', 'weight' => 10]],
-            static fn (array $item): int => $item['weight'],
-        );
-
-        // Assert
-        $this->assertInstanceOf(WeightedPool::class, $pool, 'WeightedPool インスタンスが生成されること');
-        $this->assertInstanceOf(PoolInterface::class, $pool, 'WeightedPool が PoolInterface を実装していること');
-    }
 
     public function test_throws_on_empty_items(): void
     {
@@ -191,22 +176,6 @@ class WeightedPoolTest extends TestCase
         $this->assertContains($result['name'], ['A', 'B'], 'SelectorFactoryInterface を注入した draw がプール内のアイテムを返すこと');
     }
 
-    public function test_selector_factory_parameter_accepts_interface_type(): void
-    {
-        // Arrange — SelectorFactoryInterface 型として注入できること
-        $factory = new AliasTableSelectorFactory();
-        $this->assertInstanceOf(SelectorFactoryInterface::class, $factory, 'AliasTableSelectorFactory が SelectorFactoryInterface を実装していること');
-
-        $pool = WeightedPool::of(
-            [['name' => 'A', 'weight' => 10]],
-            static fn (array $item): int => $item['weight'],
-            selectorFactory: $factory,
-        );
-
-        // Assert
-        $this->assertInstanceOf(WeightedPool::class, $pool, 'SelectorFactoryInterface 経由で WeightedPool が構築されること');
-    }
-
     // -------------------------------------------------------------------------
     // iterable サポート
     // -------------------------------------------------------------------------
@@ -223,7 +192,6 @@ class WeightedPoolTest extends TestCase
         $pool = WeightedPool::of($generator, static fn (array $item): int => $item['weight']);
 
         // Assert — ジェネレータ入力でも正常にプールが構築されること
-        $this->assertInstanceOf(WeightedPool::class, $pool, 'Generator を渡してもプールが生成されること');
         $result = $pool->draw();
         $this->assertContains($result['name'], ['A', 'B'], 'draw() がプール内のアイテムを返すこと');
     }

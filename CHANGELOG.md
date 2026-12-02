@@ -19,6 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Tests: anonymous test doubles use `readonly class` (PHP 8.3) and `$object::class` instead of `get_class()`.
 - CI matrix drops PHP 8.2 and its PHPUnit 11.5 pin; PHP 8.3 / 8.4 / 8.5 all use the PHPUnit version from `composer.json`.
 - README (en/ja) and the `composer.json` description now say PHP 8.3+.
+- README (en/ja): BoxPool now states that, while an item has stock, its draw probability depends only on its weight — not on the remaining stock — and how to model a "physical box" where probability follows the remaining stock.
+- Tests: Unit tests check behaviour only — tests that merely asserted a class implements an interface or that a factory returns a concrete class were removed (their behaviour is covered elsewhere). Feature tests cover wiring only; per-selector and edge-case variations live in Unit tests.
 
 ## [3.0.1] - 2026-04-15
 

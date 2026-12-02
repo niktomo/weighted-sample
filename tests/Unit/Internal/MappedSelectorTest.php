@@ -12,19 +12,6 @@ use WeightedSample\Selector\SelectorInterface;
 class MappedSelectorTest extends TestCase
 {
     // -------------------------------------------------------------------------
-    // インターフェース
-    // -------------------------------------------------------------------------
-
-    public function test_implements_selector_interface(): void
-    {
-        // Arrange & Act
-        $mapped = new MappedSelector($this->fixedSelector(0), [0]);
-
-        // Assert
-        $this->assertInstanceOf(SelectorInterface::class, $mapped, 'MappedSelector が SelectorInterface を実装していること');
-    }
-
-    // -------------------------------------------------------------------------
     // compact index → original index 変換
     // -------------------------------------------------------------------------
 

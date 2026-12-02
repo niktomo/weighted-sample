@@ -6,24 +6,10 @@ namespace WeightedSample\Tests\Unit;
 
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
-use WeightedSample\Randomizer\RandomizerInterface;
 use WeightedSample\Randomizer\SecureRandomizer;
 
 class SecureRandomizerTest extends TestCase
 {
-    public function test_implements_randomizer_interface(): void
-    {
-        // Arrange & Act
-        $randomizer = new SecureRandomizer();
-
-        // Assert
-        $this->assertInstanceOf(
-            RandomizerInterface::class,
-            $randomizer,
-            'SecureRandomizer が RandomizerInterface を実装していること',
-        );
-    }
-
     public function test_next_returns_values_within_range(): void
     {
         // Arrange

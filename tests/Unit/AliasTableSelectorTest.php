@@ -10,7 +10,6 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use WeightedSample\Randomizer\SeededRandomizer;
 use WeightedSample\Selector\AliasTableSelector;
-use WeightedSample\Selector\SelectorInterface;
 use WeightedSample\Tests\Support\RandomizerHelpers;
 
 class AliasTableSelectorTest extends TestCase
@@ -53,15 +52,6 @@ class AliasTableSelectorTest extends TestCase
         // Act & Assert
         $this->expectException(OverflowException::class);
         AliasTableSelector::build([$bigWeight, $bigWeight, $bigWeight]);
-    }
-
-    public function test_implements_selector_interface(): void
-    {
-        // Arrange & Act
-        $selector = AliasTableSelector::build([10, 90]);
-
-        // Assert
-        $this->assertInstanceOf(SelectorInterface::class, $selector, 'AliasTableSelector が SelectorInterface を実装していること');
     }
 
     public function test_pick_returns_valid_index_range(): void

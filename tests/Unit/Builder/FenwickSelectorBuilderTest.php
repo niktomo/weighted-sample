@@ -7,25 +7,11 @@ namespace WeightedSample\Tests\Unit\Builder;
 use LogicException;
 use PHPUnit\Framework\TestCase;
 use WeightedSample\Builder\FenwickSelectorBuilder;
-use WeightedSample\Builder\SelectorBuilderInterface;
 use WeightedSample\Randomizer\SeededRandomizer;
 use WeightedSample\Selector\FenwickTreeSelector;
 
 class FenwickSelectorBuilderTest extends TestCase
 {
-    // -------------------------------------------------------------------------
-    // インターフェース実装
-    // -------------------------------------------------------------------------
-
-    public function test_implements_selector_builder_interface(): void
-    {
-        // Arrange & Act
-        $builder = new FenwickSelectorBuilder(FenwickTreeSelector::build([1, 2, 3]));
-
-        // Assert
-        $this->assertInstanceOf(SelectorBuilderInterface::class, $builder, 'FenwickSelectorBuilder が SelectorBuilderInterface を実装していること');
-    }
-
     // -------------------------------------------------------------------------
     // totalWeight
     // -------------------------------------------------------------------------

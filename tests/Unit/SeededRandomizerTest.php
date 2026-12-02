@@ -6,24 +6,10 @@ namespace WeightedSample\Tests\Unit;
 
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
-use WeightedSample\Randomizer\RandomizerInterface;
 use WeightedSample\Randomizer\SeededRandomizer;
 
 class SeededRandomizerTest extends TestCase
 {
-    public function test_implements_randomizer_interface(): void
-    {
-        // Arrange
-        $randomizer = new SeededRandomizer(42);
-
-        // Assert
-        $this->assertInstanceOf(
-            RandomizerInterface::class,
-            $randomizer,
-            'SeededRandomizer が RandomizerInterface を実装していること',
-        );
-    }
-
     public function test_same_seed_produces_same_sequence(): void
     {
         // Arrange
@@ -127,28 +113,20 @@ class SeededRandomizerTest extends TestCase
 
     public function test_seed_one_below_max_is_valid(): void
     {
-        // Arrange & Act — 4294967294 = 2^32 - 2 は有効な境界直下の値
+        // Arrange — 4294967294 = 2^32 - 2 は有効な境界直下の値
         $randomizer = new SeededRandomizer(4_294_967_294);
 
         // Assert
-        $this->assertInstanceOf(
-            RandomizerInterface::class,
-            $randomizer,
-            'seed=4294967294 (MAX_SEED - 1) は有効であること',
-        );
+        $this->assertSame(0, $randomizer->next(1), 'seed=4294967294 (MAX_SEED - 1) を受け付け、範囲内の値を返すこと');
     }
 
     public function test_seed_max_uint32_is_valid(): void
     {
-        // Arrange & Act — 4294967295 = 2^32 - 1 は有効な最大値
+        // Arrange — 4294967295 = 2^32 - 1 は有効な最大値
         $randomizer = new SeededRandomizer(4_294_967_295);
 
         // Assert
-        $this->assertInstanceOf(
-            RandomizerInterface::class,
-            $randomizer,
-            'seed=4294967295 (unsigned 32-bit max) は有効であること',
-        );
+        $this->assertSame(0, $randomizer->next(1), 'seed=4294967295 (unsigned 32-bit max) を受け付け、範囲内の値を返すこと');
     }
 
     public function test_negative_seed_throws(): void

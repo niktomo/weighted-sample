@@ -10,25 +10,11 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use WeightedSample\Randomizer\SeededRandomizer;
 use WeightedSample\Selector\PrefixSumSelector;
-use WeightedSample\Selector\SelectorInterface;
 use WeightedSample\Tests\Support\RandomizerHelpers;
 
 class PrefixSumSelectorTest extends TestCase
 {
     use RandomizerHelpers;
-
-    // -------------------------------------------------------------------------
-    // インターフェース実装
-    // -------------------------------------------------------------------------
-
-    public function test_implements_selector_interface(): void
-    {
-        // Arrange & Act
-        $selector = PrefixSumSelector::build([10, 90]);
-
-        // Assert
-        $this->assertInstanceOf(SelectorInterface::class, $selector, 'PrefixSumSelector が SelectorInterface を実装していること');
-    }
 
     // -------------------------------------------------------------------------
     // バリデーション

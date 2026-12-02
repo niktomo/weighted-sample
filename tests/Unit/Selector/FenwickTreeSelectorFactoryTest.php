@@ -7,39 +7,12 @@ namespace WeightedSample\Tests\Unit\Selector;
 use InvalidArgumentException;
 use OverflowException;
 use PHPUnit\Framework\TestCase;
-use WeightedSample\Selector\FenwickTreeSelector;
 use WeightedSample\Selector\FenwickTreeSelectorFactory;
-use WeightedSample\SelectorFactoryInterface;
 use WeightedSample\Tests\Support\RandomizerHelpers;
 
 class FenwickTreeSelectorFactoryTest extends TestCase
 {
     use RandomizerHelpers;
-
-    // -------------------------------------------------------------------------
-    // インターフェース実装
-    // -------------------------------------------------------------------------
-
-    public function test_implements_selector_factory_interface(): void
-    {
-        // Arrange & Act
-        $factory = new FenwickTreeSelectorFactory();
-
-        // Assert
-        $this->assertInstanceOf(SelectorFactoryInterface::class, $factory, 'FenwickTreeSelectorFactory が SelectorFactoryInterface を実装していること');
-    }
-
-    public function test_create_returns_fenwick_tree_selector(): void
-    {
-        // Arrange
-        $factory = new FenwickTreeSelectorFactory();
-
-        // Act
-        $selector = $factory->create([3, 5, 2]);
-
-        // Assert
-        $this->assertInstanceOf(FenwickTreeSelector::class, $selector, 'create() が FenwickTreeSelector を返すこと');
-    }
 
     // -------------------------------------------------------------------------
     // バリデーション委譲

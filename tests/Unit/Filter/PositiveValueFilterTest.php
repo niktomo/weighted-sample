@@ -5,30 +5,10 @@ declare(strict_types=1);
 namespace WeightedSample\Tests\Unit\Filter;
 
 use PHPUnit\Framework\TestCase;
-use WeightedSample\Filter\CountedItemFilterInterface;
-use WeightedSample\Filter\ItemFilterInterface;
 use WeightedSample\Filter\PositiveValueFilter;
 
 class PositiveValueFilterTest extends TestCase
 {
-    public function test_implements_item_filter_interface(): void
-    {
-        // Arrange & Act
-        $filter = new PositiveValueFilter();
-
-        // Assert
-        $this->assertInstanceOf(ItemFilterInterface::class, $filter, 'PositiveValueFilter が ItemFilterInterface を実装していること');
-    }
-
-    public function test_implements_counted_item_filter_interface(): void
-    {
-        // Arrange & Act
-        $filter = new PositiveValueFilter();
-
-        // Assert
-        $this->assertInstanceOf(CountedItemFilterInterface::class, $filter, 'PositiveValueFilter が CountedItemFilterInterface を実装していること');
-    }
-
     public function test_accepts_positive_weight(): void
     {
         // Arrange

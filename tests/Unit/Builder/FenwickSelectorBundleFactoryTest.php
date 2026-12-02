@@ -9,37 +9,10 @@ use LogicException;
 use OverflowException;
 use PHPUnit\Framework\TestCase;
 use WeightedSample\Builder\FenwickSelectorBundleFactory;
-use WeightedSample\Builder\SelectorBuilderInterface;
 use WeightedSample\Randomizer\SeededRandomizer;
-use WeightedSample\SelectorBundleFactoryInterface;
 
 class FenwickSelectorBundleFactoryTest extends TestCase
 {
-    // -------------------------------------------------------------------------
-    // インターフェース実装
-    // -------------------------------------------------------------------------
-
-    public function test_implements_selector_bundle_factory_interface(): void
-    {
-        // Arrange & Act
-        $factory = new FenwickSelectorBundleFactory();
-
-        // Assert
-        $this->assertInstanceOf(SelectorBundleFactoryInterface::class, $factory, 'FenwickSelectorBundleFactory が SelectorBundleFactoryInterface を実装していること');
-    }
-
-    public function test_create_returns_selector_builder_interface(): void
-    {
-        // Arrange
-        $factory = new FenwickSelectorBundleFactory();
-
-        // Act
-        $builder = $factory->create([3, 5, 2]);
-
-        // Assert
-        $this->assertInstanceOf(SelectorBuilderInterface::class, $builder, 'create() が SelectorBuilderInterface を返すこと');
-    }
-
     // -------------------------------------------------------------------------
     // バリデーション委譲
     // -------------------------------------------------------------------------

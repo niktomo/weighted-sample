@@ -7,7 +7,6 @@ namespace WeightedSample\Tests\Unit\Builder;
 use LogicException;
 use PHPUnit\Framework\TestCase;
 use WeightedSample\Builder\RebuildSelectorBuilder;
-use WeightedSample\Builder\SelectorBuilderInterface;
 use WeightedSample\Randomizer\SeededRandomizer;
 use WeightedSample\Selector\PrefixSumSelectorFactory;
 use WeightedSample\Tests\Support\RandomizerHelpers;
@@ -15,19 +14,6 @@ use WeightedSample\Tests\Support\RandomizerHelpers;
 class RebuildSelectorBuilderTest extends TestCase
 {
     use RandomizerHelpers;
-
-    // -------------------------------------------------------------------------
-    // インターフェース実装
-    // -------------------------------------------------------------------------
-
-    public function test_implements_selector_builder_interface(): void
-    {
-        // Arrange & Act
-        $builder = new RebuildSelectorBuilder(new PrefixSumSelectorFactory(), [3, 5, 2]);
-
-        // Assert
-        $this->assertInstanceOf(SelectorBuilderInterface::class, $builder, 'RebuildSelectorBuilder が SelectorBuilderInterface を実装していること');
-    }
 
     // -------------------------------------------------------------------------
     // totalWeight — O(1) キャッシュ
@@ -157,9 +143,5 @@ class RebuildSelectorBuilderTest extends TestCase
         $this->assertSame(40, $builder->totalWeight(), '2 回 subtract しても totalWeight は変わらないこと');
         $this->assertSame($selectorAfterFirst, $builder->currentSelector(), '2 回 subtract しても不要な rebuild が発生しないこと');
     }
-
-    // -------------------------------------------------------------------------
-    // ヘルパー
-    // -------------------------------------------------------------------------
 
 }

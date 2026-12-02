@@ -11,8 +11,6 @@ use WeightedSample\Builder\RebuildSelectorBundleFactory;
 use WeightedSample\Exception\EmptyPoolException;
 use WeightedSample\Filter\StrictValueFilter;
 use WeightedSample\Pool\BoxPool;
-use WeightedSample\Pool\ExhaustiblePoolInterface;
-use WeightedSample\SelectorBundleFactoryInterface;
 use WeightedSample\Tests\Support\RandomizerHelpers;
 
 class BoxPoolTest extends TestCase
@@ -22,20 +20,6 @@ class BoxPoolTest extends TestCase
     // -------------------------------------------------------------------------
     // 構築
     // -------------------------------------------------------------------------
-
-    public function test_of_creates_instance(): void
-    {
-        // Arrange & Act
-        $pool = BoxPool::of(
-            [['id' => 1, 'weight' => 10, 'count' => 3]],
-            static fn (array $item): int => $item['weight'],
-            static fn (array $item): int => $item['count'],
-        );
-
-        // Assert
-        $this->assertInstanceOf(BoxPool::class, $pool, 'BoxPool インスタンスが生成されること');
-        $this->assertInstanceOf(ExhaustiblePoolInterface::class, $pool, 'BoxPool が ExhaustiblePoolInterface を実装していること');
-    }
 
     public function test_throws_on_empty_items(): void
     {
@@ -200,30 +184,27 @@ class BoxPoolTest extends TestCase
 
         // Assert
         $this->expectException(EmptyPoolException::class);
+        $this->expectExceptionMessage('The pool is empty.');
 
         // Act
         $pool->draw();
     }
 
-    // -------------------------------------------------------------------------
-    // selectorBundleFactory — ファクトリ差し替え
-    // -------------------------------------------------------------------------
-
-    public function test_accepts_selector_bundle_factory_interface(): void
+    public function test_draw_on_empty_pool_can_be_caught_as_runtime_exception(): void
     {
-        // Arrange — SelectorBundleFactoryInterface 型として注入できること
-        $factory = new FenwickSelectorBundleFactory();
-        $this->assertInstanceOf(SelectorBundleFactoryInterface::class, $factory, 'FenwickSelectorBundleFactory が SelectorBundleFactoryInterface を実装していること');
-
+        // Arrange — EmptyPoolException は RuntimeException として捕捉できる（公開している例外の契約）
         $pool = BoxPool::of(
-            [['id' => 1, 'weight' => 10, 'count' => 2]],
+            [['id' => 1, 'weight' => 10, 'count' => 1]],
             static fn (array $item): int => $item['weight'],
             static fn (array $item): int => $item['count'],
-            bundleFactory: $factory,
         );
+        $pool->draw();
 
         // Assert
-        $this->assertInstanceOf(BoxPool::class, $pool, 'SelectorBundleFactoryInterface 経由で BoxPool が構築されること');
+        $this->expectException(\RuntimeException::class);
+
+        // Act
+        $pool->draw();
     }
 
     // -------------------------------------------------------------------------
@@ -349,7 +330,6 @@ class BoxPoolTest extends TestCase
         $pool = BoxPool::of($generator, static fn (array $item): int => $item['weight'], static fn (array $item): int => $item['count']);
 
         // Assert — ジェネレータ入力でも正常にプールが構築されること
-        $this->assertInstanceOf(BoxPool::class, $pool, 'Generator を渡してもプールが生成されること');
         $result = $pool->draw();
         $this->assertContains($result['id'], [1, 2], 'draw() がプール内のアイテムを返すこと');
     }
@@ -483,9 +463,5 @@ class BoxPoolTest extends TestCase
         $this->assertCount(3, $result, 'PHP_INT_MAX を指定しても在庫数分（3件）だけ返すこと');
         $this->assertTrue($pool->isEmpty(), 'drawMany 後に pool が空になること');
     }
-
-    // -------------------------------------------------------------------------
-    // ヘルパー
-    // -------------------------------------------------------------------------
 
 }

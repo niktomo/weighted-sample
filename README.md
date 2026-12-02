@@ -77,6 +77,14 @@ the item is removed from the pool. Exhaustion throws `EmptyPoolException`.
 **Use case:** Box gacha — a closed set of prizes where each prize appears a fixed number
 of times. A single "item type" can be drawn multiple times until its stock runs out.
 
+> **How probability works:** while an item has stock, its chance of being drawn depends
+> **only on its weight** — not on how much stock is left. Two items with equal weight are
+> drawn 50:50 even if one has 1 left and the other 9. Stock only decides *how many times*
+> an item can come out; once it runs out, the item is removed and the remaining weights are
+> renormalised. If you want a "physical box" where every remaining ticket is equally likely
+> (probability ∝ remaining stock), put one entry per ticket with equal weight, or set the
+> weight to the stock yourself.
+
 BoxPool requires **two** closures: one for the draw weight, one for the stock count.
 Items can be any shape — just point the closures at the right fields:
 

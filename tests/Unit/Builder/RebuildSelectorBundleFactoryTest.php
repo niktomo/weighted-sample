@@ -8,38 +8,11 @@ use InvalidArgumentException;
 use OverflowException;
 use PHPUnit\Framework\TestCase;
 use WeightedSample\Builder\RebuildSelectorBundleFactory;
-use WeightedSample\Builder\SelectorBuilderInterface;
 use WeightedSample\Randomizer\SeededRandomizer;
 use WeightedSample\Selector\AliasTableSelectorFactory;
-use WeightedSample\SelectorBundleFactoryInterface;
 
 class RebuildSelectorBundleFactoryTest extends TestCase
 {
-    // -------------------------------------------------------------------------
-    // インターフェース実装
-    // -------------------------------------------------------------------------
-
-    public function test_implements_selector_bundle_factory_interface(): void
-    {
-        // Arrange & Act
-        $factory = new RebuildSelectorBundleFactory();
-
-        // Assert
-        $this->assertInstanceOf(SelectorBundleFactoryInterface::class, $factory, 'RebuildSelectorBundleFactory が SelectorBundleFactoryInterface を実装していること');
-    }
-
-    public function test_create_returns_selector_builder_interface(): void
-    {
-        // Arrange
-        $factory = new RebuildSelectorBundleFactory();
-
-        // Act
-        $builder = $factory->create([3, 5, 2]);
-
-        // Assert
-        $this->assertInstanceOf(SelectorBuilderInterface::class, $builder, 'create() が SelectorBuilderInterface を返すこと');
-    }
-
     // -------------------------------------------------------------------------
     // バリデーション委譲
     // -------------------------------------------------------------------------

@@ -7,39 +7,12 @@ namespace WeightedSample\Tests\Unit\Selector;
 use InvalidArgumentException;
 use OverflowException;
 use PHPUnit\Framework\TestCase;
-use WeightedSample\Selector\PrefixSumSelector;
 use WeightedSample\Selector\PrefixSumSelectorFactory;
-use WeightedSample\SelectorFactoryInterface;
 use WeightedSample\Tests\Support\RandomizerHelpers;
 
 class PrefixSumSelectorFactoryTest extends TestCase
 {
     use RandomizerHelpers;
-
-    // -------------------------------------------------------------------------
-    // インターフェース実装
-    // -------------------------------------------------------------------------
-
-    public function test_implements_selector_factory_interface(): void
-    {
-        // Arrange & Act
-        $factory = new PrefixSumSelectorFactory();
-
-        // Assert
-        $this->assertInstanceOf(SelectorFactoryInterface::class, $factory, 'PrefixSumSelectorFactory が SelectorFactoryInterface を実装していること');
-    }
-
-    public function test_create_returns_prefix_sum_selector(): void
-    {
-        // Arrange
-        $factory = new PrefixSumSelectorFactory();
-
-        // Act
-        $selector = $factory->create([3, 5, 2]);
-
-        // Assert
-        $this->assertInstanceOf(PrefixSumSelector::class, $selector, 'create() が PrefixSumSelector を返すこと');
-    }
 
     // -------------------------------------------------------------------------
     // バリデーション委譲

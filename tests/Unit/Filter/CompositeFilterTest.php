@@ -14,24 +14,6 @@ use WeightedSample\Filter\StrictValueFilter;
 
 class CompositeFilterTest extends TestCase
 {
-    public function test_implements_item_filter_interface(): void
-    {
-        // Arrange & Act
-        $filter = new CompositeFilter([]);
-
-        // Assert
-        $this->assertInstanceOf(ItemFilterInterface::class, $filter, 'CompositeFilter が ItemFilterInterface を実装していること');
-    }
-
-    public function test_implements_counted_item_filter_interface(): void
-    {
-        // Arrange & Act
-        $filter = new CompositeFilter([]);
-
-        // Assert
-        $this->assertInstanceOf(CountedItemFilterInterface::class, $filter, 'CompositeFilter が CountedItemFilterInterface を実装していること');
-    }
-
     public function test_empty_filters_accepts_everything(): void
     {
         // Arrange

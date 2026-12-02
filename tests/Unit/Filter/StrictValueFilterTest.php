@@ -6,30 +6,10 @@ namespace WeightedSample\Tests\Unit\Filter;
 
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
-use WeightedSample\Filter\CountedItemFilterInterface;
-use WeightedSample\Filter\ItemFilterInterface;
 use WeightedSample\Filter\StrictValueFilter;
 
 class StrictValueFilterTest extends TestCase
 {
-    public function test_implements_item_filter_interface(): void
-    {
-        // Arrange & Act
-        $filter = new StrictValueFilter();
-
-        // Assert
-        $this->assertInstanceOf(ItemFilterInterface::class, $filter, 'StrictValueFilter が ItemFilterInterface を実装していること');
-    }
-
-    public function test_implements_counted_item_filter_interface(): void
-    {
-        // Arrange & Act
-        $filter = new StrictValueFilter();
-
-        // Assert
-        $this->assertInstanceOf(CountedItemFilterInterface::class, $filter, 'StrictValueFilter が CountedItemFilterInterface を実装していること');
-    }
-
     public function test_accepts_positive_weight(): void
     {
         // Arrange

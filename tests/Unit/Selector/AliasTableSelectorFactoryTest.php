@@ -9,37 +9,11 @@ use OverflowException;
 use PHPUnit\Framework\TestCase;
 use WeightedSample\Selector\AliasTableSelector;
 use WeightedSample\Selector\AliasTableSelectorFactory;
-use WeightedSample\SelectorFactoryInterface;
 use WeightedSample\Tests\Support\RandomizerHelpers;
 
 class AliasTableSelectorFactoryTest extends TestCase
 {
     use RandomizerHelpers;
-
-    // -------------------------------------------------------------------------
-    // インターフェース実装
-    // -------------------------------------------------------------------------
-
-    public function test_implements_selector_factory_interface(): void
-    {
-        // Arrange & Act
-        $factory = new AliasTableSelectorFactory();
-
-        // Assert
-        $this->assertInstanceOf(SelectorFactoryInterface::class, $factory, 'AliasTableSelectorFactory が SelectorFactoryInterface を実装していること');
-    }
-
-    public function test_create_returns_alias_table_selector(): void
-    {
-        // Arrange
-        $factory = new AliasTableSelectorFactory();
-
-        // Act
-        $selector = $factory->create([3, 5, 2]);
-
-        // Assert
-        $this->assertInstanceOf(AliasTableSelector::class, $selector, 'create() が AliasTableSelector を返すこと');
-    }
 
     // -------------------------------------------------------------------------
     // バリデーション委譲
