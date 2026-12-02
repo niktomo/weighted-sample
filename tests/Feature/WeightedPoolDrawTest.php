@@ -4,66 +4,68 @@ declare(strict_types=1);
 
 namespace WeightedSample\Tests\Feature;
 
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use WeightedSample\Pool\WeightedPool;
 use WeightedSample\Randomizer\SeededRandomizer;
 
+/**
+ * WeightedPool が フィルター・セレクター・ランダマイザーをつないで抽選することを確認する。
+ * セレクターごとの分布やアイテム数・重みの場合分けは Unit（各 Selector / WeightedPoolTest）で検証する。
+ */
 class WeightedPoolDrawTest extends TestCase
 {
-    public function test_single_item_pool_always_returns_that_item(): void
+    #[Test]
+    public function items_are_drawn_in_proportion_to_their_weights(): void
     {
-        // Given: アイテムが1つだけの WeightedPool
+        // Given: 重み 1 : 9 : 90 のガチャ
         $pool = WeightedPool::of(
-            [['name' => 'only', 'weight' => 100]],
-            static fn (array $item): int => $item['weight'],
-        );
-
-        // When: 複数回 draw() する
-        // Then: 常に唯一のアイテムが返ること
-        for ($i = 0; $i < 10; $i++) {
-            $this->assertSame('only', $pool->draw()['name'], '単一アイテムのプールは常にそのアイテムを返すこと');
-        }
-    }
-
-    public function test_draw_returns_deterministic_result_with_fixed_seed(): void
-    {
-        // Given: seed を固定した WeightedPool
-        $items = [
-            ['name' => 'SSR', 'weight' => 5],
-            ['name' => 'R',   'weight' => 95],
-        ];
-        $pool = WeightedPool::of(
-            $items,
+            [
+                ['name' => 'Rare',   'weight' => 1],
+                ['name' => 'Medium', 'weight' => 9],
+                ['name' => 'Common', 'weight' => 90],
+            ],
             static fn (array $item): int => $item['weight'],
             randomizer: new SeededRandomizer(42),
         );
+        $draws  = 100_000;
+        $counts = ['Rare' => 0, 'Medium' => 0, 'Common' => 0];
 
-        // When: draw() を3回行う
-        $results = [$pool->draw()['name'], $pool->draw()['name'], $pool->draw()['name']];
+        // When: 10 万回引く
+        for ($i = 0; $i < $draws; $i++) {
+            $counts[$pool->draw()['name']]++;
+        }
 
-        // Then: 同じ seed なら常に同じ列になること
-        $pool2 = WeightedPool::of($items, static fn (array $item): int => $item['weight'], randomizer: new SeededRandomizer(42));
-        $this->assertSame(
-            $results,
-            [$pool2->draw()['name'], $pool2->draw()['name'], $pool2->draw()['name']],
-            '同じ seed では常に同じ抽選列になること',
-        );
+        // Then: 出現率が重みの比に一致する（3σ ≈ 0.3% に対して ±0.5% で判定）
+        $this->assertEqualsWithDelta(1.0, $counts['Rare'] / $draws * 100, 0.5, 'Rare (weight=1) の出現率が 1% ±0.5% であること');
+        $this->assertEqualsWithDelta(9.0, $counts['Medium'] / $draws * 100, 0.5, 'Medium (weight=9) の出現率が 9% ±0.5% であること');
+        $this->assertEqualsWithDelta(90.0, $counts['Common'] / $draws * 100, 0.5, 'Common (weight=90) の出現率が 90% ±0.5% であること');
     }
 
-    public function test_pool_is_not_consumed_by_repeated_draws(): void
+    #[Test]
+    public function seeded_pool_replays_the_same_draws_in_a_new_session(): void
     {
-        // Given: 2アイテムの WeightedPool（seed 固定）
+        // Given: 保存しておいたシードで、プールを作り直して抽選をやり直す
         $items = [
-            ['name' => 'A', 'weight' => 1],
-            ['name' => 'B', 'weight' => 1],
+            ['tier' => 'SSR', 'weight' => 3],
+            ['tier' => 'SR',  'weight' => 17],
+            ['tier' => 'R',   'weight' => 80],
         ];
-        $pool = WeightedPool::of($items, static fn (array $item): int => $item['weight']);
+        $session = static function () use ($items): array {
+            $pool = WeightedPool::of(
+                $items,
+                static fn (array $item): int => $item['weight'],
+                randomizer: new SeededRandomizer(20240101),
+            );
 
-        // When: 50回 draw() する
-        // Then: 例外が発生せずプールが枯渇しないこと
-        for ($i = 0; $i < 50; $i++) {
-            $item = $pool->draw();
-            $this->assertContains($item['name'], ['A', 'B'], 'draw() がプール内のアイテムを返すこと');
-        }
+            return array_map(static fn (int $_): string => $pool->draw()['tier'], range(1, 20));
+        };
+
+        // When
+        $first  = $session();
+        $replay = $session();
+
+        // Then
+        $this->assertSame($first, $replay, '同じシードならセッションをまたいでも同じ抽選列が再現されること');
     }
 }

@@ -40,12 +40,12 @@ final class FenwickTreeSelector implements SelectorInterface, ItemExclusionObser
     /** @var array<int, int>  current weights, 0-indexed */
     private array $weights;
 
-    private int $size;
+    private readonly int $size;
 
     private int $total;
 
     /** Highest power of 2 ≤ $size; cached for O(log n) descent */
-    private int $highBit;
+    private readonly int $highBit;
 
     /**
      * @param list<int> $weights
@@ -105,6 +105,7 @@ final class FenwickTreeSelector implements SelectorInterface, ItemExclusionObser
         return new self($weights);
     }
 
+    #[\Override]
     public function pick(RandomizerInterface $randomizer): int
     {
         if ($this->total === 0) {
@@ -201,6 +202,7 @@ final class FenwickTreeSelector implements SelectorInterface, ItemExclusionObser
         }
     }
 
+    #[\Override]
     public function totalWeight(): int
     {
         return $this->total;
@@ -210,6 +212,7 @@ final class FenwickTreeSelector implements SelectorInterface, ItemExclusionObser
      * Observer callback: excludes the item at $index by setting its weight to zero.
      * Called by FenwickSelectorBuilder when an item's stock reaches zero.
      */
+    #[\Override]
     public function onItemExcluded(int $index): void
     {
         $this->update($index, 0);

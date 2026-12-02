@@ -59,11 +59,8 @@ final class BoxPool implements ExhaustiblePoolInterface
         SelectorBundleFactoryInterface $bundleFactory = new FenwickSelectorBundleFactory(),
         RandomizerInterface $randomizer = new SecureRandomizer(),
     ): self {
-        /** @var list<TItem> $filteredItems */
         $filteredItems = [];
-        /** @var list<int> $filteredWeights */
         $filteredWeights = [];
-        /** @var list<int> $filteredCounts */
         $filteredCounts = [];
         foreach ($items as $item) {
             $weight = $weightExtractor($item);
@@ -98,6 +95,7 @@ final class BoxPool implements ExhaustiblePoolInterface
      * @return T
      * @throws EmptyPoolException
      */
+    #[\Override]
     public function draw(): mixed
     {
         if ($this->builder->totalWeight() === 0) {
@@ -120,6 +118,7 @@ final class BoxPool implements ExhaustiblePoolInterface
     /**
      * @return list<T>
      */
+    #[\Override]
     public function drawMany(int $count): array
     {
         if ($count < 0) {
@@ -139,6 +138,7 @@ final class BoxPool implements ExhaustiblePoolInterface
         return $results;
     }
 
+    #[\Override]
     public function isEmpty(): bool
     {
         return $this->builder->totalWeight() === 0;

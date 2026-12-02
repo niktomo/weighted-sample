@@ -29,6 +29,7 @@ final readonly class MappedSelector implements SelectorInterface
     ) {
     }
 
+    #[\Override]
     public function pick(RandomizerInterface $randomizer): int
     {
         return $this->indexMap[$this->inner->pick($randomizer)];

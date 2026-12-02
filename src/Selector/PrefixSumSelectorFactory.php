@@ -18,6 +18,7 @@ final readonly class PrefixSumSelectorFactory implements SelectorFactoryInterfac
     /**
      * @param list<int> $weights
      */
+    #[\Override]
     public function create(array $weights): SelectorInterface
     {
         return PrefixSumSelector::build($weights);

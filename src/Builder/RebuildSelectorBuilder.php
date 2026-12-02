@@ -68,6 +68,7 @@ final class RebuildSelectorBuilder implements SelectorBuilderInterface
         $this->cachedTotalWeight = $total;
     }
 
+    #[\Override]
     public function subtract(int $index): void
     {
         if (!array_key_exists($index, $this->weights)) {
@@ -85,6 +86,7 @@ final class RebuildSelectorBuilder implements SelectorBuilderInterface
         $this->dirty              = true;
     }
 
+    #[\Override]
     public function currentSelector(): SelectorInterface
     {
         if ($this->dirty) {
@@ -95,6 +97,7 @@ final class RebuildSelectorBuilder implements SelectorBuilderInterface
         return $this->current;
     }
 
+    #[\Override]
     public function totalWeight(): int
     {
         return $this->cachedTotalWeight;  // O(1)

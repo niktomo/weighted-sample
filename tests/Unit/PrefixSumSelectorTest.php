@@ -7,10 +7,10 @@ namespace WeightedSample\Tests\Unit;
 use InvalidArgumentException;
 use OverflowException;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use WeightedSample\Randomizer\SeededRandomizer;
 use WeightedSample\Selector\PrefixSumSelector;
-use WeightedSample\Selector\SelectorInterface;
 use WeightedSample\Tests\Support\RandomizerHelpers;
 
 class PrefixSumSelectorTest extends TestCase
@@ -18,23 +18,11 @@ class PrefixSumSelectorTest extends TestCase
     use RandomizerHelpers;
 
     // -------------------------------------------------------------------------
-    // インターフェース実装
-    // -------------------------------------------------------------------------
-
-    public function test_implements_selector_interface(): void
-    {
-        // Arrange & Act
-        $selector = PrefixSumSelector::build([10, 90]);
-
-        // Assert
-        $this->assertInstanceOf(SelectorInterface::class, $selector, 'PrefixSumSelector が SelectorInterface を実装していること');
-    }
-
-    // -------------------------------------------------------------------------
     // バリデーション
     // -------------------------------------------------------------------------
 
-    public function test_build_throws_on_empty_weights(): void
+    #[Test]
+    public function build_throws_on_empty_weights(): void
     {
         // Arrange & Act & Assert
         $this->expectException(InvalidArgumentException::class);
@@ -42,8 +30,9 @@ class PrefixSumSelectorTest extends TestCase
     }
 
     /** @param list<int> $weights */
+    #[Test]
     #[DataProvider('nonPositiveWeightProvider')]
-    public function test_build_throws_on_non_positive_weight(array $weights): void
+    public function build_throws_on_non_positive_weight(array $weights): void
     {
         // Arrange & Act & Assert
         $this->expectException(InvalidArgumentException::class);
@@ -61,7 +50,8 @@ class PrefixSumSelectorTest extends TestCase
         ];
     }
 
-    public function test_build_throws_on_overflow(): void
+    #[Test]
+    public function build_throws_on_overflow(): void
     {
         // Arrange — 2つの重みの合計が PHP_INT_MAX を超える
         $half = intdiv(\PHP_INT_MAX, 2) + 1;
@@ -71,7 +61,8 @@ class PrefixSumSelectorTest extends TestCase
         PrefixSumSelector::build([$half, $half]);
     }
 
-    public function test_pick_returns_first_index_when_rand_is_zero(): void
+    #[Test]
+    public function pick_returns_first_index_when_rand_is_zero(): void
     {
         // Arrange
         $selector = PrefixSumSelector::build([10, 90]);
@@ -83,7 +74,8 @@ class PrefixSumSelectorTest extends TestCase
         $this->assertSame(0, $result, 'rand=0 のとき最初のインデックス 0 が返ること');
     }
 
-    public function test_pick_returns_last_index_when_rand_is_total_minus_one(): void
+    #[Test]
+    public function pick_returns_last_index_when_rand_is_total_minus_one(): void
     {
         // Arrange — total=100, rand=99
         $selector = PrefixSumSelector::build([10, 90]);
@@ -95,7 +87,8 @@ class PrefixSumSelectorTest extends TestCase
         $this->assertSame(1, $result, 'rand=total-1 のとき最後のインデックス 1 が返ること');
     }
 
-    public function test_pick_returns_valid_index_for_single_item(): void
+    #[Test]
+    public function pick_returns_valid_index_for_single_item(): void
     {
         // Arrange
         $selector = PrefixSumSelector::build([42]);
@@ -107,7 +100,8 @@ class PrefixSumSelectorTest extends TestCase
         $this->assertSame(0, $result, 'アイテムが1つのとき常にインデックス 0 が返ること');
     }
 
-    public function test_pick_boundary_at_first_threshold(): void
+    #[Test]
+    public function pick_boundary_at_first_threshold(): void
     {
         // Arrange — weights=[10, 90], total=100
         //   prefix sums: [10, 100]
@@ -120,7 +114,8 @@ class PrefixSumSelectorTest extends TestCase
         $this->assertSame(1, $selector->pick($this->fixedRandomizer(10)), 'r=10 のとき index 1 が返ること（第2アイテムの帯の先頭）');
     }
 
-    public function test_pick_boundary_between_second_and_third_item(): void
+    #[Test]
+    public function pick_boundary_between_second_and_third_item(): void
     {
         // Arrange — weights=[10, 30, 60], total=100
         //   prefix sums: [10, 40, 100]
@@ -133,7 +128,8 @@ class PrefixSumSelectorTest extends TestCase
         $this->assertSame(2, $selector->pick($this->fixedRandomizer(40)), 'r=40 のとき index 2 が返ること（第3アイテムの帯の先頭）');
     }
 
-    public function test_all_items_appear_in_sufficient_draws(): void
+    #[Test]
+    public function all_items_appear_in_sufficient_draws(): void
     {
         // Arrange — 重み [1, 9, 90] で 10000 回引いたとき全アイテムが出ること
         $selector   = PrefixSumSelector::build([1, 9, 90]);
@@ -151,7 +147,8 @@ class PrefixSumSelectorTest extends TestCase
         $this->assertArrayHasKey(2, $seen, 'weight=90 のアイテム(index 2)が 10000 回中に少なくとも 1 回出ること');
     }
 
-    public function test_pick_distribution_matches_expected_proportions(): void
+    #[Test]
+    public function pick_distribution_matches_expected_proportions(): void
     {
         // Arrange — 重み [1, 9, 90] で 100000 回。期待値: 1%, 9%, 90%
         $selector   = PrefixSumSelector::build([1, 9, 90]);

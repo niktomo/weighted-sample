@@ -6,10 +6,9 @@ namespace WeightedSample\Tests\Unit\Selector;
 
 use InvalidArgumentException;
 use OverflowException;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use WeightedSample\Selector\FenwickTreeSelector;
 use WeightedSample\Selector\FenwickTreeSelectorFactory;
-use WeightedSample\SelectorFactoryInterface;
 use WeightedSample\Tests\Support\RandomizerHelpers;
 
 class FenwickTreeSelectorFactoryTest extends TestCase
@@ -17,35 +16,11 @@ class FenwickTreeSelectorFactoryTest extends TestCase
     use RandomizerHelpers;
 
     // -------------------------------------------------------------------------
-    // インターフェース実装
-    // -------------------------------------------------------------------------
-
-    public function test_implements_selector_factory_interface(): void
-    {
-        // Arrange & Act
-        $factory = new FenwickTreeSelectorFactory();
-
-        // Assert
-        $this->assertInstanceOf(SelectorFactoryInterface::class, $factory, 'FenwickTreeSelectorFactory が SelectorFactoryInterface を実装していること');
-    }
-
-    public function test_create_returns_fenwick_tree_selector(): void
-    {
-        // Arrange
-        $factory = new FenwickTreeSelectorFactory();
-
-        // Act
-        $selector = $factory->create([3, 5, 2]);
-
-        // Assert
-        $this->assertInstanceOf(FenwickTreeSelector::class, $selector, 'create() が FenwickTreeSelector を返すこと');
-    }
-
-    // -------------------------------------------------------------------------
     // バリデーション委譲
     // -------------------------------------------------------------------------
 
-    public function test_create_throws_on_empty_weights(): void
+    #[Test]
+    public function create_throws_on_empty_weights(): void
     {
         // Arrange
         $factory = new FenwickTreeSelectorFactory();
@@ -55,7 +30,8 @@ class FenwickTreeSelectorFactoryTest extends TestCase
         $factory->create([]);
     }
 
-    public function test_create_throws_on_non_positive_weight(): void
+    #[Test]
+    public function create_throws_on_non_positive_weight(): void
     {
         // Arrange
         $factory = new FenwickTreeSelectorFactory();
@@ -65,7 +41,8 @@ class FenwickTreeSelectorFactoryTest extends TestCase
         $factory->create([0, 10]);
     }
 
-    public function test_create_throws_on_overflow(): void
+    #[Test]
+    public function create_throws_on_overflow(): void
     {
         // Arrange
         $factory = new FenwickTreeSelectorFactory();
@@ -80,7 +57,8 @@ class FenwickTreeSelectorFactoryTest extends TestCase
     // 動作
     // -------------------------------------------------------------------------
 
-    public function test_created_selector_picks_index_within_range(): void
+    #[Test]
+    public function created_selector_picks_index_within_range(): void
     {
         // Arrange
         $factory    = new FenwickTreeSelectorFactory();
@@ -95,7 +73,8 @@ class FenwickTreeSelectorFactoryTest extends TestCase
         $this->assertLessThan(3, $index, 'pick() が weights の長さ未満のインデックスを返すこと');
     }
 
-    public function test_each_create_call_returns_independent_selector(): void
+    #[Test]
+    public function each_create_call_returns_independent_selector(): void
     {
         // Arrange
         $factory = new FenwickTreeSelectorFactory();

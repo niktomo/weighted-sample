@@ -49,9 +49,7 @@ final readonly class WeightedPool implements PoolInterface
         SelectorFactoryInterface $selectorFactory = new PrefixSumSelectorFactory(),
         RandomizerInterface $randomizer = new SecureRandomizer(),
     ): self {
-        /** @var list<TItem> $filteredItems */
         $filteredItems = [];
-        /** @var list<int> $filteredWeights */
         $filteredWeights = [];
         foreach ($items as $item) {
             $weight = $weightExtractor($item);
@@ -78,6 +76,7 @@ final readonly class WeightedPool implements PoolInterface
      *
      * @return T
      */
+    #[\Override]
     public function draw(): mixed
     {
         $selectedIndex = $this->selector->pick($this->randomizer);

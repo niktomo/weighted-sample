@@ -7,6 +7,7 @@ namespace WeightedSample\Tests\Unit;
 use InvalidArgumentException;
 use OverflowException;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use WeightedSample\Internal\PrefixSumIndex;
 
@@ -16,7 +17,8 @@ class PrefixSumIndexTest extends TestCase
     // pick() — 境界値
     // -------------------------------------------------------------------------
 
-    public function test_pick_zero_returns_first_item(): void
+    #[Test]
+    public function pick_zero_returns_first_item(): void
     {
         // Arrange
         $index = new PrefixSumIndex([10, 90]);
@@ -28,7 +30,8 @@ class PrefixSumIndexTest extends TestCase
         $this->assertSame(0, $result, 'rand=0 のとき最初のアイテムのインデックスが返ること');
     }
 
-    public function test_pick_total_minus_one_returns_last_item(): void
+    #[Test]
+    public function pick_total_minus_one_returns_last_item(): void
     {
         // Arrange
         $index = new PrefixSumIndex([10, 90]); // total=100
@@ -40,7 +43,8 @@ class PrefixSumIndexTest extends TestCase
         $this->assertSame(1, $result, 'rand=total-1 のとき最後のアイテムのインデックスが返ること');
     }
 
-    public function test_pick_at_boundary_between_items(): void
+    #[Test]
+    public function pick_at_boundary_between_items(): void
     {
         // Arrange
         $index = new PrefixSumIndex([10, 90]); // prefix sums: [10, 100]
@@ -50,7 +54,8 @@ class PrefixSumIndexTest extends TestCase
         $this->assertSame(1, $index->pick(10), 'rand=10（weight=90 の帯の先頭）は次のアイテムを返すこと');
     }
 
-    public function test_pick_single_item_always_returns_zero(): void
+    #[Test]
+    public function pick_single_item_always_returns_zero(): void
     {
         // Arrange
         $index = new PrefixSumIndex([42]); // total=42
@@ -61,7 +66,8 @@ class PrefixSumIndexTest extends TestCase
         $this->assertSame(0, $index->pick(41), 'アイテムが1つのとき rand=total-1 でインデックス 0 が返ること');
     }
 
-    public function test_pick_boundaries_for_three_items(): void
+    #[Test]
+    public function pick_boundaries_for_three_items(): void
     {
         // Arrange — weights=[10, 20, 70], total=100
         //   prefix sums: [10, 30, 100]
@@ -83,8 +89,9 @@ class PrefixSumIndexTest extends TestCase
     // -------------------------------------------------------------------------
 
     /** @param list<int> $weights */
+    #[Test]
     #[DataProvider('totalValues')]
-    public function test_total_returns_sum_of_weights(array $weights, int $expected): void
+    public function total_returns_sum_of_weights(array $weights, int $expected): void
     {
         // Arrange
         $index = new PrefixSumIndex($weights);
@@ -108,7 +115,8 @@ class PrefixSumIndexTest extends TestCase
     // バリデーション
     // -------------------------------------------------------------------------
 
-    public function test_throws_on_empty_weights(): void
+    #[Test]
+    public function throws_on_empty_weights(): void
     {
         // Assert
         $this->expectException(InvalidArgumentException::class);
@@ -117,7 +125,8 @@ class PrefixSumIndexTest extends TestCase
         new PrefixSumIndex([]);
     }
 
-    public function test_throws_on_zero_weight(): void
+    #[Test]
+    public function throws_on_zero_weight(): void
     {
         // Assert
         $this->expectException(InvalidArgumentException::class);
@@ -127,7 +136,8 @@ class PrefixSumIndexTest extends TestCase
         new PrefixSumIndex([10, 0, 5]);
     }
 
-    public function test_throws_on_negative_weight(): void
+    #[Test]
+    public function throws_on_negative_weight(): void
     {
         // Assert
         $this->expectException(InvalidArgumentException::class);
@@ -137,7 +147,8 @@ class PrefixSumIndexTest extends TestCase
         new PrefixSumIndex([10, -1, 5]);
     }
 
-    public function test_throws_on_weight_sum_overflow(): void
+    #[Test]
+    public function throws_on_weight_sum_overflow(): void
     {
         // Arrange — PHP_INT_MAX を超える合計になるウェイト
         $almostMax = intdiv(\PHP_INT_MAX, 2);
@@ -149,7 +160,8 @@ class PrefixSumIndexTest extends TestCase
         new PrefixSumIndex([$almostMax, $almostMax, $almostMax]);
     }
 
-    public function test_minimum_configuration_single_item_weight_one(): void
+    #[Test]
+    public function minimum_configuration_single_item_weight_one(): void
     {
         // Arrange — 最小構成: weight=1 × n=1
         $index = new PrefixSumIndex([1]);
@@ -159,7 +171,8 @@ class PrefixSumIndexTest extends TestCase
         $this->assertSame(0, $index->pick(0), 'weight=1 × n=1 で rand=0 のとき index 0 が返ること');
     }
 
-    public function test_does_not_throw_just_below_overflow(): void
+    #[Test]
+    public function does_not_throw_just_below_overflow(): void
     {
         // Arrange — PHP_INT_MAX と 1 で構築 → 合計は PHP_INT_MAX を超えないこと
         // PHP_INT_MAX - 1 + 1 = PHP_INT_MAX (overflow しない)

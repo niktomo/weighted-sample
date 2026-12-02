@@ -37,6 +37,7 @@ final readonly class FenwickSelectorBuilder implements SelectorBuilderInterface
      *
      * @throws InvalidArgumentException if $index is out of range [0, size)
      */
+    #[\Override]
     public function subtract(int $index): void
     {
         $this->selector->onItemExcluded($index);  // O(log n) via observer
@@ -45,6 +46,7 @@ final readonly class FenwickSelectorBuilder implements SelectorBuilderInterface
     /**
      * @throws LogicException if totalWeight() === 0
      */
+    #[\Override]
     public function currentSelector(): SelectorInterface
     {
         if ($this->totalWeight() === 0) {
@@ -56,6 +58,7 @@ final readonly class FenwickSelectorBuilder implements SelectorBuilderInterface
         return $this->selector;
     }
 
+    #[\Override]
     public function totalWeight(): int
     {
         return $this->selector->totalWeight();  // O(1)

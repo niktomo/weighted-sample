@@ -6,10 +6,10 @@ namespace WeightedSample\Tests\Unit\Selector;
 
 use InvalidArgumentException;
 use OverflowException;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use WeightedSample\Selector\AliasTableSelector;
 use WeightedSample\Selector\AliasTableSelectorFactory;
-use WeightedSample\SelectorFactoryInterface;
 use WeightedSample\Tests\Support\RandomizerHelpers;
 
 class AliasTableSelectorFactoryTest extends TestCase
@@ -17,35 +17,11 @@ class AliasTableSelectorFactoryTest extends TestCase
     use RandomizerHelpers;
 
     // -------------------------------------------------------------------------
-    // インターフェース実装
-    // -------------------------------------------------------------------------
-
-    public function test_implements_selector_factory_interface(): void
-    {
-        // Arrange & Act
-        $factory = new AliasTableSelectorFactory();
-
-        // Assert
-        $this->assertInstanceOf(SelectorFactoryInterface::class, $factory, 'AliasTableSelectorFactory が SelectorFactoryInterface を実装していること');
-    }
-
-    public function test_create_returns_alias_table_selector(): void
-    {
-        // Arrange
-        $factory = new AliasTableSelectorFactory();
-
-        // Act
-        $selector = $factory->create([3, 5, 2]);
-
-        // Assert
-        $this->assertInstanceOf(AliasTableSelector::class, $selector, 'create() が AliasTableSelector を返すこと');
-    }
-
-    // -------------------------------------------------------------------------
     // バリデーション委譲
     // -------------------------------------------------------------------------
 
-    public function test_create_throws_on_empty_weights(): void
+    #[Test]
+    public function create_throws_on_empty_weights(): void
     {
         // Arrange
         $factory = new AliasTableSelectorFactory();
@@ -55,7 +31,8 @@ class AliasTableSelectorFactoryTest extends TestCase
         $factory->create([]);
     }
 
-    public function test_create_throws_on_non_positive_weight(): void
+    #[Test]
+    public function create_throws_on_non_positive_weight(): void
     {
         // Arrange
         $factory = new AliasTableSelectorFactory();
@@ -65,7 +42,8 @@ class AliasTableSelectorFactoryTest extends TestCase
         $factory->create([0, 10]);
     }
 
-    public function test_create_throws_on_overflow(): void
+    #[Test]
+    public function create_throws_on_overflow(): void
     {
         // Arrange — n=2, W≈PHP_INT_MAX → n×W > PHP_INT_MAX
         // (AliasTableSelector は n×W ≤ PHP_INT_MAX を要求する)
@@ -77,7 +55,8 @@ class AliasTableSelectorFactoryTest extends TestCase
         $factory->create([$half, $half]);
     }
 
-    public function test_create_throws_when_n_times_total_weight_exceeds_int_max(): void
+    #[Test]
+    public function create_throws_when_n_times_total_weight_exceeds_int_max(): void
     {
         // Arrange — AliasTableSelector は n×W ≤ PHP_INT_MAX を要求する。
         // n=10, w = PHP_INT_MAX/11 → W = 10w ≈ 10/11 × PHP_INT_MAX (fits)
@@ -94,7 +73,8 @@ class AliasTableSelectorFactoryTest extends TestCase
     // 動作
     // -------------------------------------------------------------------------
 
-    public function test_created_selector_picks_index_within_range(): void
+    #[Test]
+    public function created_selector_picks_index_within_range(): void
     {
         // Arrange
         $factory    = new AliasTableSelectorFactory();
@@ -109,7 +89,8 @@ class AliasTableSelectorFactoryTest extends TestCase
         $this->assertLessThan(3, $index, 'pick() が weights の長さ未満のインデックスを返すこと');
     }
 
-    public function test_each_create_call_returns_independent_selector(): void
+    #[Test]
+    public function each_create_call_returns_independent_selector(): void
     {
         // Arrange
         $factory = new AliasTableSelectorFactory();

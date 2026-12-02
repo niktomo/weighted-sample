@@ -2,11 +2,11 @@
 
 [English README](README.md)
 
-PHP 8.2+ 向け重み付きランダムサンプリングライブラリ。
+PHP 8.3+ 向け重み付きランダムサンプリングライブラリ。
 繰り返し抽選・ボックスガチャの2つのプール型をサポートします。
 
 [![CI](https://github.com/niktomo/weighted-sample/actions/workflows/ci.yml/badge.svg)](https://github.com/niktomo/weighted-sample/actions/workflows/ci.yml)
-[![PHP](https://img.shields.io/badge/PHP-8.2%2B-blue)](https://www.php.net)
+[![PHP](https://img.shields.io/badge/PHP-8.3%2B-blue)](https://www.php.net)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 ---
@@ -76,6 +76,12 @@ $pool = WeightedPool::of([10, 30, 60], static fn (int $w): int => $w);
 
 **ユースケース:** ボックスガチャ — 景品の種類ごとに枚数が決まった閉じたセット。
 同じ「アイテム種別」を在庫数分だけ複数回抽選できます。
+
+> **確率の決まり方:** 在庫が残っている間、当選確率は **重みだけ** で決まり、残り在庫数には
+> 比例しません。重みが同じ 2 つのアイテムは、片方の在庫が 1、もう片方が 9 でも 50:50 で
+> 当たります。在庫は「何回出られるか」だけを決め、尽きたアイテムは除外されて、残りの重みで
+> 確率が再配分されます。「箱の中の残りくじが等確率」（残り在庫数に比例）にしたい場合は、
+> くじ 1 枚ごとに同じ重みのエントリを並べるか、重みに在庫数を設定してください。
 
 BoxPool は **2つのクロージャ** が必要です：抽選重み用と在庫数用。
 アイテムの形は自由 — クロージャで正しいフィールドを指定するだけです：
@@ -418,7 +424,7 @@ $pool = BoxPool::of($items, static fn (array $i): int => $i['weight'], static fn
 
 > **高負荷・大規模 N？** `BoxPool` なら `FenwickSelectorBundleFactory` が正解です。
 > アイテム枯渇のたびにかかるコストが O(log n) になり、N=10,000 でも全抽選コストが O(n log n) に収まります。
-> 後述の [FenwickBuilder 高速化表](#fenwicktreeselector--fenwickselectorbundlefactory) を参照してください。
+> 後述の [FenwickBuilder 高速化表](#fenwicktreeselector--fenwickselectorbundlefactory--boxpool-のデフォルト) を参照してください。
 
 ### 計算量早見表
 
@@ -619,7 +625,9 @@ $item = $pool->draw(); // PHPStan は array{name: string, weight: int} と推論
 
 ## 要件
 
-- PHP 8.2+
+- PHP 8.3+（8.3 / 8.4 / 8.5 / 8.6 でテスト済み）
+
+PHP 8.2 では 3.x を使ってください: `composer require niktomo/weighted-sample:^3.0`
 - 実行時依存なし
 
 ## ライセンス

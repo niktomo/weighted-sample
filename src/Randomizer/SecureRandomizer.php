@@ -30,6 +30,7 @@ final readonly class SecureRandomizer implements RandomizerInterface
         $this->randomizer = new Randomizer(new Secure());
     }
 
+    #[\Override]
     public function next(int $max): int
     {
         if ($max <= 0) {

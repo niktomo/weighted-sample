@@ -21,6 +21,7 @@ final readonly class FenwickSelectorBundleFactory implements SelectorBundleFacto
     /**
      * @param list<int> $weights
      */
+    #[\Override]
     public function create(array $weights): SelectorBuilderInterface
     {
         return new FenwickSelectorBuilder(FenwickTreeSelector::build($weights));

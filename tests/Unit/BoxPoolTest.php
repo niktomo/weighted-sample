@@ -5,14 +5,13 @@ declare(strict_types=1);
 namespace WeightedSample\Tests\Unit;
 
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use WeightedSample\Builder\FenwickSelectorBundleFactory;
 use WeightedSample\Builder\RebuildSelectorBundleFactory;
 use WeightedSample\Exception\EmptyPoolException;
 use WeightedSample\Filter\StrictValueFilter;
 use WeightedSample\Pool\BoxPool;
-use WeightedSample\Pool\ExhaustiblePoolInterface;
-use WeightedSample\SelectorBundleFactoryInterface;
 use WeightedSample\Tests\Support\RandomizerHelpers;
 
 class BoxPoolTest extends TestCase
@@ -23,21 +22,8 @@ class BoxPoolTest extends TestCase
     // 構築
     // -------------------------------------------------------------------------
 
-    public function test_of_creates_instance(): void
-    {
-        // Arrange & Act
-        $pool = BoxPool::of(
-            [['id' => 1, 'weight' => 10, 'count' => 3]],
-            static fn (array $item): int => $item['weight'],
-            static fn (array $item): int => $item['count'],
-        );
-
-        // Assert
-        $this->assertInstanceOf(BoxPool::class, $pool, 'BoxPool インスタンスが生成されること');
-        $this->assertInstanceOf(ExhaustiblePoolInterface::class, $pool, 'BoxPool が ExhaustiblePoolInterface を実装していること');
-    }
-
-    public function test_throws_on_empty_items(): void
+    #[Test]
+    public function throws_on_empty_items(): void
     {
         // Assert
         $this->expectException(InvalidArgumentException::class);
@@ -46,7 +32,8 @@ class BoxPoolTest extends TestCase
         BoxPool::of([], static fn (array $item): int => $item['weight'], static fn (array $item): int => $item['count']);
     }
 
-    public function test_zero_count_items_are_excluded_by_default(): void
+    #[Test]
+    public function zero_count_items_are_excluded_by_default(): void
     {
         // Arrange — count=0 のアイテムはデフォルトフィルターで除外される
         $items = [
@@ -59,7 +46,8 @@ class BoxPoolTest extends TestCase
         $this->assertSame(2, $pool->draw()['id'], 'count=0 のアイテムが除外され残ったアイテムが返ること');
     }
 
-    public function test_throws_when_all_items_are_filtered_out(): void
+    #[Test]
+    public function throws_when_all_items_are_filtered_out(): void
     {
         // Arrange — 全アイテムが count=0
         $items = [
@@ -74,7 +62,8 @@ class BoxPoolTest extends TestCase
         BoxPool::of($items, static fn (array $item): int => $item['weight'], static fn (array $item): int => $item['count']);
     }
 
-    public function test_strict_filter_throws_on_zero_count(): void
+    #[Test]
+    public function strict_filter_throws_on_zero_count(): void
     {
         // Arrange
         $items = [['id' => 1, 'weight' => 10, 'count' => 0]];
@@ -90,7 +79,8 @@ class BoxPoolTest extends TestCase
     // 元データの不変性
     // -------------------------------------------------------------------------
 
-    public function test_original_items_array_is_not_mutated_by_draw(): void
+    #[Test]
+    public function original_items_array_is_not_mutated_by_draw(): void
     {
         // Arrange — 外部から渡す配列のスナップショットを保持
         $items    = [
@@ -112,7 +102,8 @@ class BoxPoolTest extends TestCase
     // draw() — count の消費
     // -------------------------------------------------------------------------
 
-    public function test_draw_returns_item(): void
+    #[Test]
+    public function draw_returns_item(): void
     {
         // Arrange
         $items = [
@@ -128,7 +119,8 @@ class BoxPoolTest extends TestCase
         $this->assertContains($item['id'], [1, 2], 'draw() がプール内のアイテムを返すこと');
     }
 
-    public function test_item_is_excluded_after_count_exhausted(): void
+    #[Test]
+    public function item_is_excluded_after_count_exhausted(): void
     {
         // Arrange — rand=0 で常に先頭アイテムを引く
         // items: [id=1 count=1, id=2 count=3]
@@ -157,7 +149,8 @@ class BoxPoolTest extends TestCase
     // isEmpty()
     // -------------------------------------------------------------------------
 
-    public function test_is_not_empty_initially(): void
+    #[Test]
+    public function is_not_empty_initially(): void
     {
         // Arrange
         $pool = BoxPool::of(
@@ -170,7 +163,8 @@ class BoxPoolTest extends TestCase
         $this->assertFalse($pool->isEmpty(), '構築直後は isEmpty() が false であること');
     }
 
-    public function test_is_empty_after_all_counts_exhausted(): void
+    #[Test]
+    public function is_empty_after_all_counts_exhausted(): void
     {
         // Arrange — rand=0 で常に先頭を引く
         $items = [
@@ -188,7 +182,8 @@ class BoxPoolTest extends TestCase
         $this->assertTrue($pool->isEmpty(), '全 count を消費した後 isEmpty() が true になること');
     }
 
-    public function test_draw_throws_on_empty_pool(): void
+    #[Test]
+    public function draw_throws_on_empty_pool(): void
     {
         // Arrange
         $pool = BoxPool::of(
@@ -200,37 +195,36 @@ class BoxPoolTest extends TestCase
 
         // Assert
         $this->expectException(EmptyPoolException::class);
+        $this->expectExceptionMessage('The pool is empty.');
+
+        // Act
+        $pool->draw();
+    }
+
+    #[Test]
+    public function draw_on_empty_pool_can_be_caught_as_runtime_exception(): void
+    {
+        // Arrange — EmptyPoolException は RuntimeException として捕捉できる（公開している例外の契約）
+        $pool = BoxPool::of(
+            [['id' => 1, 'weight' => 10, 'count' => 1]],
+            static fn (array $item): int => $item['weight'],
+            static fn (array $item): int => $item['count'],
+        );
+        $pool->draw();
+
+        // Assert
+        $this->expectException(\RuntimeException::class);
 
         // Act
         $pool->draw();
     }
 
     // -------------------------------------------------------------------------
-    // selectorBundleFactory — ファクトリ差し替え
-    // -------------------------------------------------------------------------
-
-    public function test_accepts_selector_bundle_factory_interface(): void
-    {
-        // Arrange — SelectorBundleFactoryInterface 型として注入できること
-        $factory = new FenwickSelectorBundleFactory();
-        $this->assertInstanceOf(SelectorBundleFactoryInterface::class, $factory, 'FenwickSelectorBundleFactory が SelectorBundleFactoryInterface を実装していること');
-
-        $pool = BoxPool::of(
-            [['id' => 1, 'weight' => 10, 'count' => 2]],
-            static fn (array $item): int => $item['weight'],
-            static fn (array $item): int => $item['count'],
-            bundleFactory: $factory,
-        );
-
-        // Assert
-        $this->assertInstanceOf(BoxPool::class, $pool, 'SelectorBundleFactoryInterface 経由で BoxPool が構築されること');
-    }
-
-    // -------------------------------------------------------------------------
     // FenwickSelectorBundleFactory — O(log n) update パス
     // -------------------------------------------------------------------------
 
-    public function test_fenwick_bundle_item_excluded_after_count_exhausted(): void
+    #[Test]
+    public function fenwick_bundle_item_excluded_after_count_exhausted(): void
     {
         // Arrange — FenwickSelectorBuilder path: count=0 triggers subtract(index) in O(log n)
         $items = [
@@ -258,7 +252,8 @@ class BoxPoolTest extends TestCase
         $this->assertSame(2, $fourth, 'FenwickBundle: 4回目: id=2 が引かれること');
     }
 
-    public function test_fenwick_bundle_is_empty_after_all_counts_exhausted(): void
+    #[Test]
+    public function fenwick_bundle_is_empty_after_all_counts_exhausted(): void
     {
         // Arrange
         $items = [
@@ -282,7 +277,8 @@ class BoxPoolTest extends TestCase
         $this->assertTrue($pool->isEmpty(), 'FenwickBundle: 全 count を消費した後 isEmpty() が true になること');
     }
 
-    public function test_fenwick_bundle_throws_on_empty_pool(): void
+    #[Test]
+    public function fenwick_bundle_throws_on_empty_pool(): void
     {
         // Arrange
         $pool = BoxPool::of(
@@ -304,7 +300,8 @@ class BoxPoolTest extends TestCase
     // RebuildSelectorBundleFactory — O(n) rebuild パス
     // -------------------------------------------------------------------------
 
-    public function test_rebuild_bundle_item_excluded_after_count_exhausted(): void
+    #[Test]
+    public function rebuild_bundle_item_excluded_after_count_exhausted(): void
     {
         // Arrange — RebuildSelectorBuilder path: count=0 triggers subtract(index) then rebuild
         $items = [
@@ -337,7 +334,8 @@ class BoxPoolTest extends TestCase
     // iterable サポート
     // -------------------------------------------------------------------------
 
-    public function test_of_accepts_generator_as_items(): void
+    #[Test]
+    public function of_accepts_generator_as_items(): void
     {
         // Arrange — ジェネレータでアイテムをストリーミング供給する
         $generator = (function () {
@@ -349,7 +347,6 @@ class BoxPoolTest extends TestCase
         $pool = BoxPool::of($generator, static fn (array $item): int => $item['weight'], static fn (array $item): int => $item['count']);
 
         // Assert — ジェネレータ入力でも正常にプールが構築されること
-        $this->assertInstanceOf(BoxPool::class, $pool, 'Generator を渡してもプールが生成されること');
         $result = $pool->draw();
         $this->assertContains($result['id'], [1, 2], 'draw() がプール内のアイテムを返すこと');
     }
@@ -358,7 +355,8 @@ class BoxPoolTest extends TestCase
     // drawMany()
     // -------------------------------------------------------------------------
 
-    public function test_draw_many_returns_empty_when_count_is_zero(): void
+    #[Test]
+    public function draw_many_returns_empty_when_count_is_zero(): void
     {
         // Arrange
         $pool = BoxPool::of(
@@ -374,7 +372,8 @@ class BoxPoolTest extends TestCase
         $this->assertSame([], $result, 'count=0 のとき drawMany() は空 list を返すこと');
     }
 
-    public function test_draw_many_returns_empty_when_pool_is_already_empty(): void
+    #[Test]
+    public function draw_many_returns_empty_when_pool_is_already_empty(): void
     {
         // Arrange — count=1 のアイテムを draw() で使い切る
         $pool = BoxPool::of(
@@ -391,7 +390,8 @@ class BoxPoolTest extends TestCase
         $this->assertSame([], $result, 'pool が空のとき drawMany() は空 list を返すこと');
     }
 
-    public function test_draw_many_returns_requested_count_when_pool_has_enough(): void
+    #[Test]
+    public function draw_many_returns_requested_count_when_pool_has_enough(): void
     {
         // Arrange — count=10 のアイテムが1種類
         $pool = BoxPool::of(
@@ -411,7 +411,8 @@ class BoxPoolTest extends TestCase
         $this->assertSame(1, $result[2]['id'], '3件目が正しいアイテムであること');
     }
 
-    public function test_draw_many_stops_early_when_pool_exhausted(): void
+    #[Test]
+    public function draw_many_stops_early_when_pool_exhausted(): void
     {
         // Arrange — count合計=3 なので 5回要求しても 3件で止まること
         $items = [
@@ -433,7 +434,8 @@ class BoxPoolTest extends TestCase
         $this->assertTrue($pool->isEmpty(), 'drawMany() 後に pool が空になること');
     }
 
-    public function test_draw_many_throws_on_negative_count(): void
+    #[Test]
+    public function draw_many_throws_on_negative_count(): void
     {
         // Arrange
         $pool = BoxPool::of(
@@ -450,7 +452,8 @@ class BoxPoolTest extends TestCase
         $pool->drawMany(-1);
     }
 
-    public function test_draw_many_throws_on_php_int_min(): void
+    #[Test]
+    public function draw_many_throws_on_php_int_min(): void
     {
         // Arrange — PHP_INT_MIN は最も小さい負の整数
         $pool = BoxPool::of(
@@ -466,7 +469,8 @@ class BoxPoolTest extends TestCase
         $pool->drawMany(\PHP_INT_MIN);
     }
 
-    public function test_draw_many_with_php_int_max_count_returns_all_items(): void
+    #[Test]
+    public function draw_many_with_php_int_max_count_returns_all_items(): void
     {
         // Arrange — PHP_INT_MAX を指定しても pool の在庫分だけ返すこと
         $pool = BoxPool::of(
@@ -483,9 +487,5 @@ class BoxPoolTest extends TestCase
         $this->assertCount(3, $result, 'PHP_INT_MAX を指定しても在庫数分（3件）だけ返すこと');
         $this->assertTrue($pool->isEmpty(), 'drawMany 後に pool が空になること');
     }
-
-    // -------------------------------------------------------------------------
-    // ヘルパー
-    // -------------------------------------------------------------------------
 
 }

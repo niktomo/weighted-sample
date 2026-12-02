@@ -5,32 +5,20 @@ declare(strict_types=1);
 namespace WeightedSample\Tests\Unit\Builder;
 
 use LogicException;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use WeightedSample\Builder\FenwickSelectorBuilder;
-use WeightedSample\Builder\SelectorBuilderInterface;
 use WeightedSample\Randomizer\SeededRandomizer;
 use WeightedSample\Selector\FenwickTreeSelector;
 
 class FenwickSelectorBuilderTest extends TestCase
 {
     // -------------------------------------------------------------------------
-    // インターフェース実装
-    // -------------------------------------------------------------------------
-
-    public function test_implements_selector_builder_interface(): void
-    {
-        // Arrange & Act
-        $builder = new FenwickSelectorBuilder(FenwickTreeSelector::build([1, 2, 3]));
-
-        // Assert
-        $this->assertInstanceOf(SelectorBuilderInterface::class, $builder, 'FenwickSelectorBuilder が SelectorBuilderInterface を実装していること');
-    }
-
-    // -------------------------------------------------------------------------
     // totalWeight
     // -------------------------------------------------------------------------
 
-    public function test_total_weight_returns_initial_sum(): void
+    #[Test]
+    public function total_weight_returns_initial_sum(): void
     {
         // Arrange
         $builder = new FenwickSelectorBuilder(FenwickTreeSelector::build([3, 5, 2]));
@@ -39,7 +27,8 @@ class FenwickSelectorBuilderTest extends TestCase
         $this->assertSame(10, $builder->totalWeight(), '初期 totalWeight が weights の合計と等しいこと');
     }
 
-    public function test_total_weight_decreases_after_subtract(): void
+    #[Test]
+    public function total_weight_decreases_after_subtract(): void
     {
         // Arrange
         $builder = new FenwickSelectorBuilder(FenwickTreeSelector::build([3, 5, 2]));
@@ -51,7 +40,8 @@ class FenwickSelectorBuilderTest extends TestCase
         $this->assertSame(7, $builder->totalWeight(), 'subtract 後に totalWeight が weight 分だけ減ること');
     }
 
-    public function test_total_weight_reaches_zero_when_all_subtracted(): void
+    #[Test]
+    public function total_weight_reaches_zero_when_all_subtracted(): void
     {
         // Arrange
         $builder = new FenwickSelectorBuilder(FenwickTreeSelector::build([3, 5, 2]));
@@ -69,7 +59,8 @@ class FenwickSelectorBuilderTest extends TestCase
     // currentSelector
     // -------------------------------------------------------------------------
 
-    public function test_current_selector_returns_same_instance(): void
+    #[Test]
+    public function current_selector_returns_same_instance(): void
     {
         // Arrange
         $selector = FenwickTreeSelector::build([1, 2, 3]);
@@ -79,7 +70,8 @@ class FenwickSelectorBuilderTest extends TestCase
         $this->assertSame($selector, $builder->currentSelector(), 'currentSelector() がコンストラクタに渡した FenwickTreeSelector を返すこと');
     }
 
-    public function test_current_selector_throws_logic_exception_when_all_subtracted(): void
+    #[Test]
+    public function current_selector_throws_logic_exception_when_all_subtracted(): void
     {
         // Arrange — 全アイテムを subtract して totalWeight=0 にする
         $builder = new FenwickSelectorBuilder(FenwickTreeSelector::build([5, 3]));
@@ -95,7 +87,8 @@ class FenwickSelectorBuilderTest extends TestCase
     // subtract → pick に即時反映（ペアリング契約）
     // -------------------------------------------------------------------------
 
-    public function test_subtract_excludes_index_from_future_picks(): void
+    #[Test]
+    public function subtract_excludes_index_from_future_picks(): void
     {
         // Arrange — weights=[10, 10, 10]、index=1 を差し引く
         $selector = FenwickTreeSelector::build([10, 10, 10]);
@@ -116,7 +109,8 @@ class FenwickSelectorBuilderTest extends TestCase
         $this->assertArrayHasKey(2, $seen, 'index=2 は引き続き選ばれること');
     }
 
-    public function test_subtract_is_immediately_reflected_without_rebuild(): void
+    #[Test]
+    public function subtract_is_immediately_reflected_without_rebuild(): void
     {
         // Arrange — subtract 後に currentSelector() を再取得せず同一参照で確認
         $selector = FenwickTreeSelector::build([1, 1]);

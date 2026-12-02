@@ -5,26 +5,14 @@ declare(strict_types=1);
 namespace WeightedSample\Tests\Unit;
 
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use WeightedSample\Randomizer\RandomizerInterface;
 use WeightedSample\Randomizer\SecureRandomizer;
 
 class SecureRandomizerTest extends TestCase
 {
-    public function test_implements_randomizer_interface(): void
-    {
-        // Arrange & Act
-        $randomizer = new SecureRandomizer();
-
-        // Assert
-        $this->assertInstanceOf(
-            RandomizerInterface::class,
-            $randomizer,
-            'SecureRandomizer が RandomizerInterface を実装していること',
-        );
-    }
-
-    public function test_next_returns_values_within_range(): void
+    #[Test]
+    public function next_returns_values_within_range(): void
     {
         // Arrange
         $randomizer = new SecureRandomizer();
@@ -37,7 +25,8 @@ class SecureRandomizerTest extends TestCase
         }
     }
 
-    public function test_next_with_max_one_always_returns_zero(): void
+    #[Test]
+    public function next_with_max_one_always_returns_zero(): void
     {
         // Arrange
         $randomizer = new SecureRandomizer();
@@ -48,7 +37,8 @@ class SecureRandomizerTest extends TestCase
         $this->assertSame(0, $randomizer->next(1), 'next(1) の3回目も 0 を返すこと');
     }
 
-    public function test_next_throws_on_zero_max(): void
+    #[Test]
+    public function next_throws_on_zero_max(): void
     {
         // Arrange
         $randomizer = new SecureRandomizer();
@@ -59,7 +49,8 @@ class SecureRandomizerTest extends TestCase
         $randomizer->next(0);
     }
 
-    public function test_next_throws_on_negative_max(): void
+    #[Test]
+    public function next_throws_on_negative_max(): void
     {
         // Arrange
         $randomizer = new SecureRandomizer();
@@ -70,7 +61,8 @@ class SecureRandomizerTest extends TestCase
         $randomizer->next(-1);
     }
 
-    public function test_instances_are_independent(): void
+    #[Test]
+    public function instances_are_independent(): void
     {
         // Arrange — 2インスタンスが独立して動作すること（片方の消費が影響しない）
         $a = new SecureRandomizer();

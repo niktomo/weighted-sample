@@ -2,11 +2,11 @@
 
 [日本語版 README はこちら](README-ja.md)
 
-Weighted random sampling for PHP 8.2+.
+Weighted random sampling for PHP 8.3+.
 Two pool types cover the most common use cases: repeatable draws and box-gacha style limited inventory.
 
 [![CI](https://github.com/niktomo/weighted-sample/actions/workflows/ci.yml/badge.svg)](https://github.com/niktomo/weighted-sample/actions/workflows/ci.yml)
-[![PHP](https://img.shields.io/badge/PHP-8.2%2B-blue)](https://www.php.net)
+[![PHP](https://img.shields.io/badge/PHP-8.3%2B-blue)](https://www.php.net)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 ---
@@ -76,6 +76,14 @@ the item is removed from the pool. Exhaustion throws `EmptyPoolException`.
 
 **Use case:** Box gacha — a closed set of prizes where each prize appears a fixed number
 of times. A single "item type" can be drawn multiple times until its stock runs out.
+
+> **How probability works:** while an item has stock, its chance of being drawn depends
+> **only on its weight** — not on how much stock is left. Two items with equal weight are
+> drawn 50:50 even if one has 1 left and the other 9. Stock only decides *how many times*
+> an item can come out; once it runs out, the item is removed and the remaining weights are
+> renormalised. If you want a "physical box" where every remaining ticket is equally likely
+> (probability ∝ remaining stock), put one entry per ticket with equal weight, or set the
+> weight to the stock yourself.
 
 BoxPool requires **two** closures: one for the draw weight, one for the stock count.
 Items can be any shape — just point the closures at the right fields:
@@ -419,7 +427,7 @@ Three selection algorithms are available. Swap them via `selectorFactory` (Weigh
 
 > **High-load / large N?** `FenwickSelectorBundleFactory` is the right answer for `BoxPool`.
 > Each item exhaustion costs O(log n) — not O(n) — so total draw cost stays O(n log n) even at N=10,000.
-> See the [FenwickBuilder speedup table](#fenwicktreeselector--fenwickselectorbundlefactory) below.
+> See the [FenwickBuilder speedup table](#fenwicktreeselector--fenwickselectorbundlefactory--default-for-boxpool) below.
 
 ### Complexity reference
 
@@ -626,7 +634,9 @@ carry the item type through static analysis.
 
 ## Requirements
 
-- PHP 8.2+
+- PHP 8.3+ (tested on 8.3, 8.4, 8.5 and 8.6)
+
+On PHP 8.2, use the 3.x line: `composer require niktomo/weighted-sample:^3.0`.
 - No runtime dependencies
 
 ## License

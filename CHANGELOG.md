@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.0.0] - 2026-12-02
+
+### Changed (BREAKING)
+- Minimum PHP version raised from 8.2 to **8.3**. Users on PHP 8.2 should stay on `^3.0`. Public API and draw behaviour are unchanged.
+
+### Changed
+- `SeededRandomizer::MAX_SEED` now declares its type (`private const int`), a PHP 8.3 feature.
+- Methods that implement an interface or override a parent method carry `#[\Override]`. PHPStan's `checkMissingOverrideMethodAttribute` is enabled so a missing attribute fails CI.
+- `FenwickTreeSelector`: `$size` and `$highBit`, which are fixed after construction, are now `readonly`.
+- Tests: anonymous test doubles use `readonly class` (PHP 8.3) and `$object::class` instead of `get_class()`.
+- CI matrix drops PHP 8.2 and its PHPUnit 11.5 pin and adds PHP 8.6; PHP 8.3 / 8.4 / 8.5 / 8.6 all use the PHPUnit version from `composer.json`. `phpunit/phpunit` is `^12.5|^13.0`: PHPUnit 13 needs PHP 8.4.1+, so PHP 8.3 runs PHPUnit 12.5 and PHP 8.4 and later run PHPUnit 13.
+- Inline `@var` annotations on empty accumulator arrays in `AliasTableSelector`, `BoxPool` and `WeightedPool` are removed; PHPStan infers the same types without them.
+- Pint enforces `declare_strict_types`, so a PHP file without `declare(strict_types=1)` fails `pint --test` in CI and `pint` adds it.
+- README (en/ja) and the `composer.json` description now say PHP 8.3+; the README lists the tested versions (8.3–8.6). A link to the FenwickBuilder speedup table pointed to a heading that had since been renamed; it is fixed.
+- README (en/ja): BoxPool now states that, while an item has stock, its draw probability depends only on its weight — not on the remaining stock — and how to model a "physical box" where probability follows the remaining stock.
+- Tests: Unit tests check behaviour only — tests that merely asserted a class implements an interface or that a factory returns a concrete class were removed (their behaviour is covered elsewhere). Feature tests cover wiring only; per-selector and edge-case variations live in Unit tests. Test methods use the `#[Test]` attribute instead of the `test_` prefix.
+
 ## [3.0.1] - 2026-04-15
 
 ### Changed
@@ -204,7 +221,8 @@ BoxPool::of($items, $weightFn, fn($item) => 1); // was DestructivePool
 - `EmptyPoolException` — thrown when drawing from an empty pool or when all items are filtered out
 - Prefix sum + binary search O(log n) selection with integer arithmetic only
 
-[Unreleased]: https://github.com/niktomo/weighted-sample/compare/v3.0.1...HEAD
+[Unreleased]: https://github.com/niktomo/weighted-sample/compare/v4.0.0...HEAD
+[4.0.0]: https://github.com/niktomo/weighted-sample/compare/v3.0.1...v4.0.0
 [3.0.1]: https://github.com/niktomo/weighted-sample/compare/v3.0.0...v3.0.1
 [3.0.0]: https://github.com/niktomo/weighted-sample/compare/v2.0.0...v3.0.0
 [2.0.0]: https://github.com/niktomo/weighted-sample/compare/v1.1.0...v2.0.0

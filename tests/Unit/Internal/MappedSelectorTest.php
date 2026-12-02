@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace WeightedSample\Tests\Unit\Internal;
 
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use WeightedSample\Internal\MappedSelector;
 use WeightedSample\Randomizer\RandomizerInterface;
@@ -12,23 +13,11 @@ use WeightedSample\Selector\SelectorInterface;
 class MappedSelectorTest extends TestCase
 {
     // -------------------------------------------------------------------------
-    // インターフェース
-    // -------------------------------------------------------------------------
-
-    public function test_implements_selector_interface(): void
-    {
-        // Arrange & Act
-        $mapped = new MappedSelector($this->fixedSelector(0), [0]);
-
-        // Assert
-        $this->assertInstanceOf(SelectorInterface::class, $mapped, 'MappedSelector が SelectorInterface を実装していること');
-    }
-
-    // -------------------------------------------------------------------------
     // compact index → original index 変換
     // -------------------------------------------------------------------------
 
-    public function test_translates_compact_index_to_original_index(): void
+    #[Test]
+    public function translates_compact_index_to_original_index(): void
     {
         // Arrange — inner が compact 1 を返す; indexMap[1] = 4
         $inner    = $this->fixedSelector(1);
@@ -42,7 +31,8 @@ class MappedSelectorTest extends TestCase
         $this->assertSame(4, $result, 'compact index 1 が original index 4 に変換されること');
     }
 
-    public function test_translates_first_compact_index(): void
+    #[Test]
+    public function translates_first_compact_index(): void
     {
         // Arrange — inner が compact 0 を返す; indexMap[0] = 3
         $inner    = $this->fixedSelector(0);
@@ -53,7 +43,8 @@ class MappedSelectorTest extends TestCase
         $this->assertSame(3, $mapped->pick($this->dummyRandomizer()), 'compact index 0 が original index 3 に変換されること');
     }
 
-    public function test_single_item_map_returns_original_index(): void
+    #[Test]
+    public function single_item_map_returns_original_index(): void
     {
         // Arrange — 最後の 1 アイテムのみ残っているケース: compact 0 → original 5
         $inner    = $this->fixedSelector(0);
@@ -64,7 +55,8 @@ class MappedSelectorTest extends TestCase
         $this->assertSame(5, $mapped->pick($this->dummyRandomizer()), '1アイテムのみのマップで original index 5 が返ること');
     }
 
-    public function test_identity_map_returns_index_unchanged(): void
+    #[Test]
+    public function identity_map_returns_index_unchanged(): void
     {
         // Arrange — compact == original（まだ除外アイテムなし）
         $inner    = $this->fixedSelector(2);
@@ -75,7 +67,8 @@ class MappedSelectorTest extends TestCase
         $this->assertSame(2, $mapped->pick($this->dummyRandomizer()), 'アイデンティティマップでは compact index がそのまま返ること');
     }
 
-    public function test_delegates_pick_to_inner_selector(): void
+    #[Test]
+    public function delegates_pick_to_inner_selector(): void
     {
         // Arrange — inner が呼ばれることを確認するため 3 種の compact index を試す
         $indexMap = [10, 20, 30];
@@ -98,11 +91,12 @@ class MappedSelectorTest extends TestCase
 
     private function fixedSelector(int $compactIndex): SelectorInterface
     {
-        return new class ($compactIndex) implements SelectorInterface {
-            public function __construct(private readonly int $compactIndex)
+        return new readonly class ($compactIndex) implements SelectorInterface {
+            public function __construct(private int $compactIndex)
             {
             }
 
+            #[\Override]
             public function pick(RandomizerInterface $randomizer): int
             {
                 return $this->compactIndex;
@@ -113,6 +107,7 @@ class MappedSelectorTest extends TestCase
     private function dummyRandomizer(): RandomizerInterface
     {
         return new class () implements RandomizerInterface {
+            #[\Override]
             public function next(int $max): int
             {
                 return 0;

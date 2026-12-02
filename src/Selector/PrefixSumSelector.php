@@ -37,6 +37,7 @@ final readonly class PrefixSumSelector implements SelectorInterface
         return new self($weights);
     }
 
+    #[\Override]
     public function pick(RandomizerInterface $randomizer): int
     {
         return $this->index->pick($randomizer->next($this->index->total()));
