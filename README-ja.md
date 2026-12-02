@@ -406,6 +406,19 @@ $pool = BoxPool::of($items, static fn (array $i): int => $i['weight'], static fn
 
 ---
 
+## アーキテクチャ
+
+このパッケージは 2 つの層からなります。依存は一方向だけで、プールは中核を使い、中核はプールを参照しません。
+
+| 層 | 名前空間 | 中身 |
+|---|---|---|
+| 中核 | `Selector`・`Randomizer`・`Builder`・`Internal`、直下のインターフェース | 抽選のアルゴリズム（エイリアス法・Fenwick 木・累積和）、乱数、セレクターの組み立て |
+| プール | `Pool`・`Filter`・`Exception` | `WeightedPool` / `BoxPool`、アイテムフィルター、例外 |
+
+CI では [deptrac](https://github.com/qossmic/deptrac) でこれを検査しています（`composer deptrac`、ルールは `deptrac.yaml`）。中核のクラスがプールのクラスを参照すると、ビルドが失敗します。これにより、中核は単独でも使え、必要になれば別パッケージに分けられる状態を保っています。
+
+---
+
 ## セレクターアルゴリズム
 
 3つの選択アルゴリズムを提供しています。

@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- CI checks the layer boundary with deptrac (`composer deptrac`, rules in `deptrac.yaml`): the core (`Selector`, `Randomizer`, `Builder`, `Internal` and the root interfaces) must not refer to the pools (`Pool`, `Filter`, `Exception`). The README (en/ja) gains an Architecture section describing the two layers. No change to the library itself.
+
 ## [4.0.1] - 2026-12-02
 
 The first 4.x release. It contains the changes listed under 4.0.0, which was yanked.

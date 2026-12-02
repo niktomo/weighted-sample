@@ -409,6 +409,19 @@ $pool = BoxPool::of($items, static fn (array $i): int => $i['weight'], static fn
 
 ---
 
+## Architecture
+
+The package has two layers. Dependencies point one way only: the pools use the core, and the core never refers to the pools.
+
+| Layer | Namespaces | Contents |
+|---|---|---|
+| Core | `Selector`, `Randomizer`, `Builder`, `Internal`, and the interfaces at the root | Selection algorithms (alias table, Fenwick tree, prefix sum), randomizers, selector builders |
+| Pools | `Pool`, `Filter`, `Exception` | `WeightedPool` / `BoxPool`, item filters, exceptions |
+
+CI checks this with [deptrac](https://github.com/qossmic/deptrac) (`composer deptrac`, rules in `deptrac.yaml`): a core class that refers to a pool class fails the build. This keeps the core reusable on its own and splittable into a separate package if that is ever needed.
+
+---
+
 ## Selector Algorithms
 
 Three selection algorithms are available. Swap them via `selectorFactory` (WeightedPool) or
