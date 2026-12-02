@@ -68,17 +68,17 @@ function measureMs(callable $callable): float
 
 function printSectionHeader(string $title): void
 {
-    echo "\n" . str_repeat('=', 72) . "\n";
+    echo "\n" . str_repeat('=', 78) . "\n";
     echo "  {$title}\n";
-    echo str_repeat('=', 72) . "\n";
-    printf("%-18s %14s %14s %14s\n", 'Metric', 'Total (ms)', 'Per-op (µs)', 'Ops');
-    echo str_repeat('-', 64) . "\n";
+    echo str_repeat('=', 78) . "\n";
+    printf("%-32s %14s %14s %14s\n", 'Metric', 'Total (ms)', 'Per-op (µs)', 'Ops');
+    echo str_repeat('-', 78) . "\n";
 }
 
 function printRow(string $label, float $totalMs, int $ops): void
 {
     $perOpUs = $ops > 0 ? $totalMs / $ops * 1_000 : 0.0;
-    printf("%-18s %14.3f %14.3f %14d\n", $label, $totalMs, $perOpUs, $ops);
+    printf("%-32s %14.3f %14.3f %14d\n", $label, $totalMs, $perOpUs, $ops);
 }
 
 // ===========================================================================
