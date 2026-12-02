@@ -2,5 +2,8 @@
     "preset": "psr12",
     "exclude": [
         "benchmark"
-    ]
+    ],
+    "rules": {
+        "declare_strict_types": true
+    }
 }
