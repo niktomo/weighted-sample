@@ -626,6 +626,8 @@ $item = $pool->draw(); // PHPStan は array{name: string, weight: int} と推論
 ## 要件
 
 - PHP 8.3+（8.3 / 8.4 / 8.5 / 8.6 でテスト済み）
+
+PHP 8.2 では 3.x を使ってください: `composer require niktomo/weighted-sample:^3.0`
 - 実行時依存なし
 
 ## ライセンス

@@ -635,6 +635,8 @@ carry the item type through static analysis.
 ## Requirements
 
 - PHP 8.3+ (tested on 8.3, 8.4, 8.5 and 8.6)
+
+On PHP 8.2, use the 3.x line: `composer require niktomo/weighted-sample:^3.0`.
 - No runtime dependencies
 
 ## License

@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [4.0.0] - Unreleased
+## [4.0.0] - 2026-12-02
 
 ### Changed (BREAKING)
 - Minimum PHP version raised from 8.2 to **8.3**. Users on PHP 8.2 should stay on `^3.0`. Public API and draw behaviour are unchanged.
@@ -221,7 +221,8 @@ BoxPool::of($items, $weightFn, fn($item) => 1); // was DestructivePool
 - `EmptyPoolException` — thrown when drawing from an empty pool or when all items are filtered out
 - Prefix sum + binary search O(log n) selection with integer arithmetic only
 
-[Unreleased]: https://github.com/niktomo/weighted-sample/compare/v3.0.1...HEAD
+[Unreleased]: https://github.com/niktomo/weighted-sample/compare/v4.0.0...HEAD
+[4.0.0]: https://github.com/niktomo/weighted-sample/compare/v3.0.1...v4.0.0
 [3.0.1]: https://github.com/niktomo/weighted-sample/compare/v3.0.0...v3.0.1
 [3.0.0]: https://github.com/niktomo/weighted-sample/compare/v2.0.0...v3.0.0
 [2.0.0]: https://github.com/niktomo/weighted-sample/compare/v1.1.0...v2.0.0
