@@ -115,15 +115,10 @@ final readonly class AliasTableSelector implements SelectorInterface
      */
     private function buildTable(array $weights): array
     {
-        /** @var list<int> $prob */
         $prob      = [];
-        /** @var list<int> $threshold */
         $threshold = [];
-        /** @var list<int> $alias */
         $alias     = [];
-        /** @var list<int> $small */
         $small     = [];
-        /** @var list<int> $large */
         $large     = [];
 
         foreach ($weights as $index => $weight) {

@@ -59,11 +59,8 @@ final class BoxPool implements ExhaustiblePoolInterface
         SelectorBundleFactoryInterface $bundleFactory = new FenwickSelectorBundleFactory(),
         RandomizerInterface $randomizer = new SecureRandomizer(),
     ): self {
-        /** @var list<TItem> $filteredItems */
         $filteredItems = [];
-        /** @var list<int> $filteredWeights */
         $filteredWeights = [];
-        /** @var list<int> $filteredCounts */
         $filteredCounts = [];
         foreach ($items as $item) {
             $weight = $weightExtractor($item);
