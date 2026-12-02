@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace WeightedSample\Tests\Feature;
 
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use WeightedSample\Filter\CompositeFilter;
 use WeightedSample\Filter\PositiveValueFilter;
@@ -18,7 +19,8 @@ use WeightedSample\Randomizer\SeededRandomizer;
  */
 class SelectorAndFilterIntegrationTest extends TestCase
 {
-    public function test_composite_filter_excludes_items_failing_any_inner_filter(): void
+    #[Test]
+    public function composite_filter_excludes_items_failing_any_inner_filter(): void
     {
         // Given: weight=0 のアイテムを含むリストと、PositiveValueFilter を先頭に置いた CompositeFilter
         $items = [
@@ -36,7 +38,8 @@ class SelectorAndFilterIntegrationTest extends TestCase
         }
     }
 
-    public function test_composite_filter_with_box_pool_draws_each_item_exactly_its_stock(): void
+    #[Test]
+    public function composite_filter_with_box_pool_draws_each_item_exactly_its_stock(): void
     {
         // Given: CompositeFilter を渡した BoxPool（stock 合計 = 5）
         $pool = BoxPool::of(

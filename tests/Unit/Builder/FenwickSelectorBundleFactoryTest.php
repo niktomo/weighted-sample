@@ -7,6 +7,7 @@ namespace WeightedSample\Tests\Unit\Builder;
 use InvalidArgumentException;
 use LogicException;
 use OverflowException;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use WeightedSample\Builder\FenwickSelectorBundleFactory;
 use WeightedSample\Randomizer\SeededRandomizer;
@@ -17,7 +18,8 @@ class FenwickSelectorBundleFactoryTest extends TestCase
     // バリデーション委譲
     // -------------------------------------------------------------------------
 
-    public function test_create_throws_on_empty_weights(): void
+    #[Test]
+    public function create_throws_on_empty_weights(): void
     {
         // Arrange
         $factory = new FenwickSelectorBundleFactory();
@@ -27,7 +29,8 @@ class FenwickSelectorBundleFactoryTest extends TestCase
         $factory->create([]);
     }
 
-    public function test_create_throws_on_non_positive_weight(): void
+    #[Test]
+    public function create_throws_on_non_positive_weight(): void
     {
         // Arrange
         $factory = new FenwickSelectorBundleFactory();
@@ -37,7 +40,8 @@ class FenwickSelectorBundleFactoryTest extends TestCase
         $factory->create([0, 10]);
     }
 
-    public function test_create_throws_on_overflow(): void
+    #[Test]
+    public function create_throws_on_overflow(): void
     {
         // Arrange
         $factory = new FenwickSelectorBundleFactory();
@@ -52,7 +56,8 @@ class FenwickSelectorBundleFactoryTest extends TestCase
     // ペアリング契約 — subtract() が currentSelector()->pick() に即時反映
     // -------------------------------------------------------------------------
 
-    public function test_subtract_is_reflected_in_current_selector(): void
+    #[Test]
+    public function subtract_is_reflected_in_current_selector(): void
     {
         // Arrange — weights=[10, 10, 10]、index=0 を差し引く
         $factory = new FenwickSelectorBundleFactory();
@@ -74,7 +79,8 @@ class FenwickSelectorBundleFactoryTest extends TestCase
         $this->assertArrayHasKey(2, $seen, 'index=2 は引き続き選ばれること');
     }
 
-    public function test_total_weight_updates_after_subtract(): void
+    #[Test]
+    public function total_weight_updates_after_subtract(): void
     {
         // Arrange
         $factory = new FenwickSelectorBundleFactory();
@@ -87,7 +93,8 @@ class FenwickSelectorBundleFactoryTest extends TestCase
         $this->assertSame(5, $builder->totalWeight(), 'subtract 後に totalWeight が正しく更新されること');
     }
 
-    public function test_current_selector_throws_logic_exception_when_all_subtracted(): void
+    #[Test]
+    public function current_selector_throws_logic_exception_when_all_subtracted(): void
     {
         // Arrange — 1アイテムをすべて差し引いて totalWeight=0 にする
         $factory = new FenwickSelectorBundleFactory();
@@ -99,7 +106,8 @@ class FenwickSelectorBundleFactoryTest extends TestCase
         $builder->currentSelector();
     }
 
-    public function test_each_create_call_returns_independent_builder(): void
+    #[Test]
+    public function each_create_call_returns_independent_builder(): void
     {
         // Arrange
         $factory = new FenwickSelectorBundleFactory();

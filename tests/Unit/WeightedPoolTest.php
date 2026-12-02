@@ -6,6 +6,7 @@ namespace WeightedSample\Tests\Unit;
 
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 use WeightedSample\Filter\StrictValueFilter;
@@ -21,7 +22,8 @@ class WeightedPoolTest extends TestCase
     // 構築
     // -------------------------------------------------------------------------
 
-    public function test_throws_on_empty_items(): void
+    #[Test]
+    public function throws_on_empty_items(): void
     {
         // Assert
         $this->expectException(InvalidArgumentException::class);
@@ -30,7 +32,8 @@ class WeightedPoolTest extends TestCase
         WeightedPool::of([], static fn (array $item): int => $item['weight']);
     }
 
-    public function test_zero_weight_items_are_excluded_by_default(): void
+    #[Test]
+    public function zero_weight_items_are_excluded_by_default(): void
     {
         // Arrange — weight=0 のアイテムはデフォルトフィルターで除外される
         $items = [
@@ -43,7 +46,8 @@ class WeightedPoolTest extends TestCase
         $this->assertSame('B', $pool->draw()['name'], 'weight=0 のアイテムが除外され残ったアイテムが返ること');
     }
 
-    public function test_throws_when_all_items_are_filtered_out(): void
+    #[Test]
+    public function throws_when_all_items_are_filtered_out(): void
     {
         // Arrange — 全アイテムが weight=0
         $items = [
@@ -58,7 +62,8 @@ class WeightedPoolTest extends TestCase
         WeightedPool::of($items, static fn (array $item): int => $item['weight']);
     }
 
-    public function test_strict_filter_throws_on_zero_weight(): void
+    #[Test]
+    public function strict_filter_throws_on_zero_weight(): void
     {
         // Arrange
         $items = [['name' => 'A', 'weight' => 0]];
@@ -85,8 +90,9 @@ class WeightedPoolTest extends TestCase
         ];
     }
 
+    #[Test]
     #[DataProvider('drawRandAndExpectedItemProvider')]
-    public function test_draw_returns_item_based_on_rand_value(int $randValue, string $expectedName): void
+    public function draw_returns_item_based_on_rand_value(int $randValue, string $expectedName): void
     {
         // Arrange
         $items = [
@@ -106,7 +112,8 @@ class WeightedPoolTest extends TestCase
         $this->assertSame($expectedName, $result['name'], "rand={$randValue} のとき {$expectedName} が返ること");
     }
 
-    public function test_draw_does_not_modify_pool(): void
+    #[Test]
+    public function draw_does_not_modify_pool(): void
     {
         // Arrange
         $items = [
@@ -128,7 +135,8 @@ class WeightedPoolTest extends TestCase
     // draw() — オブジェクトアイテム
     // -------------------------------------------------------------------------
 
-    public function test_draw_works_with_object_items(): void
+    #[Test]
+    public function draw_works_with_object_items(): void
     {
         // Arrange
         $a = new \stdClass();
@@ -156,7 +164,8 @@ class WeightedPoolTest extends TestCase
     // selectorFactory — セレクターファクトリ差し替え
     // -------------------------------------------------------------------------
 
-    public function test_accepts_selector_factory_interface(): void
+    #[Test]
+    public function accepts_selector_factory_interface(): void
     {
         // Arrange
         $items = [
@@ -180,7 +189,8 @@ class WeightedPoolTest extends TestCase
     // iterable サポート
     // -------------------------------------------------------------------------
 
-    public function test_of_accepts_generator_as_items(): void
+    #[Test]
+    public function of_accepts_generator_as_items(): void
     {
         // Arrange — ジェネレータでアイテムをストリーミング供給する
         $generator = (function () {

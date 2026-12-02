@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace WeightedSample\Tests\Feature;
 
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use WeightedSample\Pool\WeightedPool;
 use WeightedSample\Randomizer\SeededRandomizer;
@@ -14,7 +15,8 @@ use WeightedSample\Randomizer\SeededRandomizer;
  */
 class WeightedPoolDrawTest extends TestCase
 {
-    public function test_items_are_drawn_in_proportion_to_their_weights(): void
+    #[Test]
+    public function items_are_drawn_in_proportion_to_their_weights(): void
     {
         // Given: 重み 1 : 9 : 90 のガチャ
         $pool = WeightedPool::of(
@@ -40,7 +42,8 @@ class WeightedPoolDrawTest extends TestCase
         $this->assertEqualsWithDelta(90.0, $counts['Common'] / $draws * 100, 0.5, 'Common (weight=90) の出現率が 90% ±0.5% であること');
     }
 
-    public function test_seeded_pool_replays_the_same_draws_in_a_new_session(): void
+    #[Test]
+    public function seeded_pool_replays_the_same_draws_in_a_new_session(): void
     {
         // Given: 保存しておいたシードで、プールを作り直して抽選をやり直す
         $items = [

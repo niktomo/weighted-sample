@@ -6,6 +6,7 @@ namespace WeightedSample\Tests\Unit\Selector;
 
 use InvalidArgumentException;
 use OverflowException;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use WeightedSample\Selector\PrefixSumSelectorFactory;
 use WeightedSample\Tests\Support\RandomizerHelpers;
@@ -18,7 +19,8 @@ class PrefixSumSelectorFactoryTest extends TestCase
     // バリデーション委譲
     // -------------------------------------------------------------------------
 
-    public function test_create_throws_on_empty_weights(): void
+    #[Test]
+    public function create_throws_on_empty_weights(): void
     {
         // Arrange
         $factory = new PrefixSumSelectorFactory();
@@ -28,7 +30,8 @@ class PrefixSumSelectorFactoryTest extends TestCase
         $factory->create([]);
     }
 
-    public function test_create_throws_on_non_positive_weight(): void
+    #[Test]
+    public function create_throws_on_non_positive_weight(): void
     {
         // Arrange
         $factory = new PrefixSumSelectorFactory();
@@ -38,7 +41,8 @@ class PrefixSumSelectorFactoryTest extends TestCase
         $factory->create([0, 10]);
     }
 
-    public function test_create_throws_on_overflow(): void
+    #[Test]
+    public function create_throws_on_overflow(): void
     {
         // Arrange
         $factory = new PrefixSumSelectorFactory();
@@ -53,7 +57,8 @@ class PrefixSumSelectorFactoryTest extends TestCase
     // 動作
     // -------------------------------------------------------------------------
 
-    public function test_created_selector_picks_index_within_range(): void
+    #[Test]
+    public function created_selector_picks_index_within_range(): void
     {
         // Arrange
         $factory    = new PrefixSumSelectorFactory();
@@ -68,7 +73,8 @@ class PrefixSumSelectorFactoryTest extends TestCase
         $this->assertLessThan(3, $index, 'pick() が weights の長さ未満のインデックスを返すこと');
     }
 
-    public function test_each_create_call_returns_independent_selector(): void
+    #[Test]
+    public function each_create_call_returns_independent_selector(): void
     {
         // Arrange
         $factory = new PrefixSumSelectorFactory();

@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace WeightedSample\Tests\Unit;
 
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use WeightedSample\Randomizer\SeededRandomizer;
 
 class SeededRandomizerTest extends TestCase
 {
-    public function test_same_seed_produces_same_sequence(): void
+    #[Test]
+    public function same_seed_produces_same_sequence(): void
     {
         // Arrange
         $a = new SeededRandomizer(12345);
@@ -24,7 +26,8 @@ class SeededRandomizerTest extends TestCase
         $this->assertSame($seqA, $seqB, '同じシードから生成した乱数列が一致すること');
     }
 
-    public function test_different_seeds_produce_different_sequences(): void
+    #[Test]
+    public function different_seeds_produce_different_sequences(): void
     {
         // Arrange
         $a = new SeededRandomizer(1);
@@ -38,7 +41,8 @@ class SeededRandomizerTest extends TestCase
         $this->assertNotSame($seqA, $seqB, '異なるシードは異なる乱数列を生成すること');
     }
 
-    public function test_next_returns_value_within_range(): void
+    #[Test]
+    public function next_returns_value_within_range(): void
     {
         // Arrange
         $randomizer = new SeededRandomizer(99);
@@ -51,7 +55,8 @@ class SeededRandomizerTest extends TestCase
         }
     }
 
-    public function test_next_with_max_one_always_returns_zero(): void
+    #[Test]
+    public function next_with_max_one_always_returns_zero(): void
     {
         // Arrange
         $randomizer = new SeededRandomizer(1);
@@ -62,7 +67,8 @@ class SeededRandomizerTest extends TestCase
         $this->assertSame(0, $randomizer->next(1), 'next(1) の3回目も 0 を返すこと');
     }
 
-    public function test_instances_are_independent(): void
+    #[Test]
+    public function instances_are_independent(): void
     {
         // Arrange
         $a = new SeededRandomizer(777);
@@ -80,7 +86,8 @@ class SeededRandomizerTest extends TestCase
         $this->assertSame($firstA, $firstB, 'インスタンスが独立しており、他インスタンスの消費に影響されないこと');
     }
 
-    public function test_next_throws_on_zero_max(): void
+    #[Test]
+    public function next_throws_on_zero_max(): void
     {
         // Arrange
         $randomizer = new SeededRandomizer(42);
@@ -91,7 +98,8 @@ class SeededRandomizerTest extends TestCase
         $randomizer->next(0);
     }
 
-    public function test_next_throws_on_negative_max(): void
+    #[Test]
+    public function next_throws_on_negative_max(): void
     {
         // Arrange
         $randomizer = new SeededRandomizer(42);
@@ -102,7 +110,8 @@ class SeededRandomizerTest extends TestCase
         $randomizer->next(-1);
     }
 
-    public function test_seed_zero_is_valid(): void
+    #[Test]
+    public function seed_zero_is_valid(): void
     {
         // Arrange & Act
         $randomizer = new SeededRandomizer(0);
@@ -111,7 +120,8 @@ class SeededRandomizerTest extends TestCase
         $this->assertSame(0, $randomizer->next(1), 'seed=0 は有効な最小値であること');
     }
 
-    public function test_seed_one_below_max_is_valid(): void
+    #[Test]
+    public function seed_one_below_max_is_valid(): void
     {
         // Arrange — 4294967294 = 2^32 - 2 は有効な境界直下の値
         $randomizer = new SeededRandomizer(4_294_967_294);
@@ -120,7 +130,8 @@ class SeededRandomizerTest extends TestCase
         $this->assertSame(0, $randomizer->next(1), 'seed=4294967294 (MAX_SEED - 1) を受け付け、範囲内の値を返すこと');
     }
 
-    public function test_seed_max_uint32_is_valid(): void
+    #[Test]
+    public function seed_max_uint32_is_valid(): void
     {
         // Arrange — 4294967295 = 2^32 - 1 は有効な最大値
         $randomizer = new SeededRandomizer(4_294_967_295);
@@ -129,7 +140,8 @@ class SeededRandomizerTest extends TestCase
         $this->assertSame(0, $randomizer->next(1), 'seed=4294967295 (unsigned 32-bit max) を受け付け、範囲内の値を返すこと');
     }
 
-    public function test_negative_seed_throws(): void
+    #[Test]
+    public function negative_seed_throws(): void
     {
         // Assert
         $this->expectException(InvalidArgumentException::class);
@@ -139,7 +151,8 @@ class SeededRandomizerTest extends TestCase
         new SeededRandomizer(-1);
     }
 
-    public function test_seed_exceeding_uint32_throws(): void
+    #[Test]
+    public function seed_exceeding_uint32_throws(): void
     {
         // Assert
         $this->expectException(InvalidArgumentException::class);

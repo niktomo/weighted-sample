@@ -7,6 +7,7 @@ namespace WeightedSample\Tests\Unit;
 use InvalidArgumentException;
 use OverflowException;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use WeightedSample\Randomizer\SeededRandomizer;
 use WeightedSample\Selector\FenwickTreeSelector;
@@ -20,7 +21,8 @@ class FenwickTreeSelectorTest extends TestCase
     // バリデーション
     // -------------------------------------------------------------------------
 
-    public function test_build_throws_on_empty_weights(): void
+    #[Test]
+    public function build_throws_on_empty_weights(): void
     {
         // Arrange & Act & Assert
         $this->expectException(InvalidArgumentException::class);
@@ -28,8 +30,9 @@ class FenwickTreeSelectorTest extends TestCase
     }
 
     /** @param list<int> $weights */
+    #[Test]
     #[DataProvider('nonPositiveWeightProvider')]
-    public function test_build_throws_on_non_positive_weight(array $weights): void
+    public function build_throws_on_non_positive_weight(array $weights): void
     {
         // Arrange & Act & Assert
         $this->expectException(InvalidArgumentException::class);
@@ -47,7 +50,8 @@ class FenwickTreeSelectorTest extends TestCase
         ];
     }
 
-    public function test_build_throws_on_overflow(): void
+    #[Test]
+    public function build_throws_on_overflow(): void
     {
         // Arrange — 2 つの重みの合計が PHP_INT_MAX を超える
         $half = intdiv(\PHP_INT_MAX, 2) + 1;
@@ -61,7 +65,8 @@ class FenwickTreeSelectorTest extends TestCase
     // pick() — 基本動作
     // -------------------------------------------------------------------------
 
-    public function test_pick_returns_valid_index_range(): void
+    #[Test]
+    public function pick_returns_valid_index_range(): void
     {
         // Arrange
         $selector   = FenwickTreeSelector::build([10, 30, 60]);
@@ -74,7 +79,8 @@ class FenwickTreeSelectorTest extends TestCase
         }
     }
 
-    public function test_single_item_always_returns_zero(): void
+    #[Test]
+    public function single_item_always_returns_zero(): void
     {
         // Arrange
         $selector = FenwickTreeSelector::build([100]);
@@ -84,7 +90,8 @@ class FenwickTreeSelectorTest extends TestCase
         $this->assertSame(0, $selector->pick($this->fixedRandomizer(99)), 'アイテムが 1 つのとき pick は常に 0 を返すこと（r=99）');
     }
 
-    public function test_pick_boundary_below_first_threshold(): void
+    #[Test]
+    public function pick_boundary_below_first_threshold(): void
     {
         // Arrange — weights=[10, 90], total=100
         //   prefix sums: [10, 100]
@@ -95,7 +102,8 @@ class FenwickTreeSelectorTest extends TestCase
         $this->assertSame(0, $selector->pick($this->fixedRandomizer(9)), 'r=9 のとき index 0 が返ること（第 1 アイテムの帯の末尾）');
     }
 
-    public function test_pick_boundary_at_first_threshold(): void
+    #[Test]
+    public function pick_boundary_at_first_threshold(): void
     {
         // Arrange — weights=[10, 90], total=100
         //   r=10 → cumsum[0]=10 ≤ 10, cumsum[1]=100 > 10 → index 1
@@ -105,7 +113,8 @@ class FenwickTreeSelectorTest extends TestCase
         $this->assertSame(1, $selector->pick($this->fixedRandomizer(10)), 'r=10 のとき index 1 が返ること（第 2 アイテムの帯の先頭）');
     }
 
-    public function test_all_items_appear_in_sufficient_draws(): void
+    #[Test]
+    public function all_items_appear_in_sufficient_draws(): void
     {
         // Arrange — 重み [1, 9, 90] で 10000 回引いたとき全アイテムが出ること
         $selector   = FenwickTreeSelector::build([1, 9, 90]);
@@ -123,7 +132,8 @@ class FenwickTreeSelectorTest extends TestCase
         $this->assertArrayHasKey(2, $seen, 'weight=90 のアイテム(index 2)が 10000 回中に少なくとも 1 回出ること');
     }
 
-    public function test_pick_distribution_matches_expected_proportions(): void
+    #[Test]
+    public function pick_distribution_matches_expected_proportions(): void
     {
         // Arrange — 重み [1, 9, 90] で 100000 回。期待値: 1%, 9%, 90%
         $selector   = FenwickTreeSelector::build([1, 9, 90]);
@@ -142,7 +152,8 @@ class FenwickTreeSelectorTest extends TestCase
         $this->assertEqualsWithDelta(90.0, $counts[2] / $draws * 100, 0.5, 'index 2 (weight=90) の出現率が 90% ±0.5% の範囲内であること');
     }
 
-    public function test_pick_distribution_after_update_matches_expected_proportions(): void
+    #[Test]
+    public function pick_distribution_after_update_matches_expected_proportions(): void
     {
         // Arrange — update(0, 0) で index 0 を除外後、残り [30, 70] の分布を確認
         $selector = FenwickTreeSelector::build([30, 30, 70]);
@@ -168,7 +179,8 @@ class FenwickTreeSelectorTest extends TestCase
     // totalWeight()
     // -------------------------------------------------------------------------
 
-    public function test_total_weight_equals_sum_of_initial_weights(): void
+    #[Test]
+    public function total_weight_equals_sum_of_initial_weights(): void
     {
         // Arrange & Act
         $selector = FenwickTreeSelector::build([10, 30, 60]);
@@ -181,7 +193,8 @@ class FenwickTreeSelectorTest extends TestCase
     // update()
     // -------------------------------------------------------------------------
 
-    public function test_update_to_zero_excludes_item_from_picks(): void
+    #[Test]
+    public function update_to_zero_excludes_item_from_picks(): void
     {
         // Arrange — weights=[10, 90], index 0 を除外
         $selector = FenwickTreeSelector::build([10, 90]);
@@ -199,7 +212,8 @@ class FenwickTreeSelectorTest extends TestCase
         $this->assertArrayHasKey(1, $seen, 'update(0, 0) 後も index 1 は選ばれること');
     }
 
-    public function test_update_decreases_total_weight(): void
+    #[Test]
+    public function update_decreases_total_weight(): void
     {
         // Arrange
         $selector = FenwickTreeSelector::build([10, 30, 60]);
@@ -211,7 +225,8 @@ class FenwickTreeSelectorTest extends TestCase
         $this->assertSame(90, $selector->totalWeight(), 'update(0, 0) 後の totalWeight が 90 になること');
     }
 
-    public function test_update_reduces_weight_with_negative_delta(): void
+    #[Test]
+    public function update_reduces_weight_with_negative_delta(): void
     {
         // Arrange — weights=[10, 30, 60], index=0 の weight を 10→5 に減らす（負 delta）
         $selector = FenwickTreeSelector::build([10, 30, 60]);
@@ -235,7 +250,8 @@ class FenwickTreeSelectorTest extends TestCase
         $this->assertEqualsWithDelta(5.26, $counts[0] / $draws * 100, 1.0, 'index 0 の出現率が約 5.26% ±1.0% の範囲内であること');
     }
 
-    public function test_update_to_zero_is_idempotent(): void
+    #[Test]
+    public function update_to_zero_is_idempotent(): void
     {
         // Arrange — index 0 を 2 回 0 にしても totalWeight と挙動が安定していること
         $selector = FenwickTreeSelector::build([10, 90]);
@@ -255,7 +271,8 @@ class FenwickTreeSelectorTest extends TestCase
         $this->assertArrayNotHasKey(0, $seen, '2 回 update(0, 0) 後も index 0 が選ばれないこと');
     }
 
-    public function test_update_all_to_zero_makes_total_weight_zero(): void
+    #[Test]
+    public function update_all_to_zero_makes_total_weight_zero(): void
     {
         // Arrange
         $selector = FenwickTreeSelector::build([10, 30, 60]);
@@ -269,7 +286,8 @@ class FenwickTreeSelectorTest extends TestCase
         $this->assertSame(0, $selector->totalWeight(), '全アイテムを update(i, 0) すると totalWeight が 0 になること');
     }
 
-    public function test_update_restores_weight(): void
+    #[Test]
+    public function update_restores_weight(): void
     {
         // Arrange — index 1 を一時除外してから復元
         $selector = FenwickTreeSelector::build([10, 30, 60]);
@@ -289,7 +307,8 @@ class FenwickTreeSelectorTest extends TestCase
         $this->assertArrayHasKey(1, $seen, '復元後に index 1 が再び選ばれること');
     }
 
-    public function test_update_boundary_last_item_excluded(): void
+    #[Test]
+    public function update_boundary_last_item_excluded(): void
     {
         // Arrange — 最後のアイテムを除外
         $selector = FenwickTreeSelector::build([10, 30, 60]);
@@ -304,7 +323,8 @@ class FenwickTreeSelectorTest extends TestCase
         $this->assertArrayNotHasKey(2, $seen, 'update(2, 0) 後に index 2 が選ばれないこと');
     }
 
-    public function test_update_throws_on_negative_weight(): void
+    #[Test]
+    public function update_throws_on_negative_weight(): void
     {
         // Arrange
         $selector = FenwickTreeSelector::build([10, 30, 60]);
@@ -317,7 +337,8 @@ class FenwickTreeSelectorTest extends TestCase
         $selector->update(0, -1);
     }
 
-    public function test_update_throws_on_out_of_range_index(): void
+    #[Test]
+    public function update_throws_on_out_of_range_index(): void
     {
         // Arrange
         $selector = FenwickTreeSelector::build([10, 30, 60]);
@@ -329,7 +350,8 @@ class FenwickTreeSelectorTest extends TestCase
         $selector->update(3, 10);
     }
 
-    public function test_update_throws_on_overflow_when_new_weight_is_too_large(): void
+    #[Test]
+    public function update_throws_on_overflow_when_new_weight_is_too_large(): void
     {
         // Arrange — 2アイテム合計 total=2 の状態から index=1 を PHP_INT_MAX に更新すると
         //   delta = PHP_INT_MAX - 1、newTotal = 2 + (PHP_INT_MAX - 1) = PHP_INT_MAX + 1 → オーバーフロー
@@ -346,7 +368,8 @@ class FenwickTreeSelectorTest extends TestCase
     // onItemExcluded() — ItemExclusionObserverInterface 実装
     // -------------------------------------------------------------------------
 
-    public function test_on_item_excluded_removes_item_from_picks(): void
+    #[Test]
+    public function on_item_excluded_removes_item_from_picks(): void
     {
         // Arrange — weights=[10, 90]、Observer 経由で index=0 を除外
         $selector = FenwickTreeSelector::build([10, 90]);
@@ -366,7 +389,8 @@ class FenwickTreeSelectorTest extends TestCase
         $this->assertArrayHasKey(1, $seen, 'onItemExcluded(0) 後も index 1 は選ばれること');
     }
 
-    public function test_on_item_excluded_is_idempotent(): void
+    #[Test]
+    public function on_item_excluded_is_idempotent(): void
     {
         // Arrange
         $selector = FenwickTreeSelector::build([10, 90]);

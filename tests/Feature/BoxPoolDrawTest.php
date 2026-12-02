@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace WeightedSample\Tests\Feature;
 
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use WeightedSample\Pool\BoxPool;
 use WeightedSample\Randomizer\SeededRandomizer;
@@ -14,7 +15,8 @@ use WeightedSample\Randomizer\SeededRandomizer;
  */
 class BoxPoolDrawTest extends TestCase
 {
-    public function test_each_item_is_drawn_exactly_its_stock_until_the_pool_is_empty(): void
+    #[Test]
+    public function each_item_is_drawn_exactly_its_stock_until_the_pool_is_empty(): void
     {
         // Given: 在庫 1 / 2 / 3 のボックス
         $pool = BoxPool::of(
@@ -40,7 +42,8 @@ class BoxPoolDrawTest extends TestCase
     /**
      * 仕様: 当選確率は在庫がある間は「重み」だけで決まり、残り在庫数には比例しない。
      */
-    public function test_first_draw_probability_depends_on_weight_not_on_stock(): void
+    #[Test]
+    public function first_draw_probability_depends_on_weight_not_on_stock(): void
     {
         // Given: 重みが同じで在庫が 1 と 9 のアイテム
         $items = [
@@ -69,7 +72,8 @@ class BoxPoolDrawTest extends TestCase
         $this->assertEqualsWithDelta(0.50, $goldRate, 0.015, "Gold の初回当選率が在庫ではなく重みで決まり約 50% になること（実測: {$goldRate}）");
     }
 
-    public function test_remaining_items_are_reweighted_after_an_item_runs_out(): void
+    #[Test]
+    public function remaining_items_are_reweighted_after_an_item_runs_out(): void
     {
         // Given: A(w=90, stock=1), B(w=5), C(w=5)。A が尽きると B:C = 50:50 になるはず
         $items = [

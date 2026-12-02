@@ -6,6 +6,7 @@ namespace WeightedSample\Tests\Unit\Builder;
 
 use InvalidArgumentException;
 use OverflowException;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use WeightedSample\Builder\RebuildSelectorBundleFactory;
 use WeightedSample\Randomizer\SeededRandomizer;
@@ -17,7 +18,8 @@ class RebuildSelectorBundleFactoryTest extends TestCase
     // バリデーション委譲
     // -------------------------------------------------------------------------
 
-    public function test_create_throws_on_empty_weights(): void
+    #[Test]
+    public function create_throws_on_empty_weights(): void
     {
         // Arrange
         $factory = new RebuildSelectorBundleFactory();
@@ -27,7 +29,8 @@ class RebuildSelectorBundleFactoryTest extends TestCase
         $factory->create([]);
     }
 
-    public function test_create_throws_on_non_positive_weight(): void
+    #[Test]
+    public function create_throws_on_non_positive_weight(): void
     {
         // Arrange
         $factory = new RebuildSelectorBundleFactory();
@@ -37,7 +40,8 @@ class RebuildSelectorBundleFactoryTest extends TestCase
         $factory->create([0, 10]);
     }
 
-    public function test_create_throws_on_overflow(): void
+    #[Test]
+    public function create_throws_on_overflow(): void
     {
         // Arrange
         $factory = new RebuildSelectorBundleFactory();
@@ -52,7 +56,8 @@ class RebuildSelectorBundleFactoryTest extends TestCase
     // subtract → currentSelector()->pick() に即時反映（元インデックスで返ること）
     // -------------------------------------------------------------------------
 
-    public function test_subtract_is_reflected_in_current_selector(): void
+    #[Test]
+    public function subtract_is_reflected_in_current_selector(): void
     {
         // Arrange — weights=[10, 10, 10]、index=2 を差し引く
         $factory = new RebuildSelectorBundleFactory();
@@ -74,7 +79,8 @@ class RebuildSelectorBundleFactoryTest extends TestCase
         $this->assertArrayHasKey(1, $seen, 'index=1 は元インデックスで選ばれること');
     }
 
-    public function test_each_create_call_returns_independent_builder(): void
+    #[Test]
+    public function each_create_call_returns_independent_builder(): void
     {
         // Arrange
         $factory = new RebuildSelectorBundleFactory();
@@ -93,7 +99,8 @@ class RebuildSelectorBundleFactoryTest extends TestCase
     // AliasTableSelectorFactory — 非デフォルトファクトリーの注入
     // -------------------------------------------------------------------------
 
-    public function test_alias_table_factory_excludes_subtracted_index(): void
+    #[Test]
+    public function alias_table_factory_excludes_subtracted_index(): void
     {
         // Arrange — AliasTableSelectorFactory を注入した RebuildSelectorBundleFactory
         $factory = new RebuildSelectorBundleFactory(new AliasTableSelectorFactory());
@@ -114,7 +121,8 @@ class RebuildSelectorBundleFactoryTest extends TestCase
         $this->assertArrayHasKey(2, $seen, 'AliasTable: index=2 は元インデックスで選ばれること');
     }
 
-    public function test_alias_table_factory_total_weight_after_subtract(): void
+    #[Test]
+    public function alias_table_factory_total_weight_after_subtract(): void
     {
         // Arrange
         $factory = new RebuildSelectorBundleFactory(new AliasTableSelectorFactory());

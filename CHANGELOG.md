@@ -22,7 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Pint enforces `declare_strict_types`, so a PHP file without `declare(strict_types=1)` fails `pint --test` in CI and `pint` adds it.
 - README (en/ja) and the `composer.json` description now say PHP 8.3+.
 - README (en/ja): BoxPool now states that, while an item has stock, its draw probability depends only on its weight — not on the remaining stock — and how to model a "physical box" where probability follows the remaining stock.
-- Tests: Unit tests check behaviour only — tests that merely asserted a class implements an interface or that a factory returns a concrete class were removed (their behaviour is covered elsewhere). Feature tests cover wiring only; per-selector and edge-case variations live in Unit tests.
+- Tests: Unit tests check behaviour only — tests that merely asserted a class implements an interface or that a factory returns a concrete class were removed (their behaviour is covered elsewhere). Feature tests cover wiring only; per-selector and edge-case variations live in Unit tests. Test methods use the `#[Test]` attribute instead of the `test_` prefix.
 
 ## [3.0.1] - 2026-04-15
 
