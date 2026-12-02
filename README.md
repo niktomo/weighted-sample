@@ -427,7 +427,7 @@ Three selection algorithms are available. Swap them via `selectorFactory` (Weigh
 
 > **High-load / large N?** `FenwickSelectorBundleFactory` is the right answer for `BoxPool`.
 > Each item exhaustion costs O(log n) — not O(n) — so total draw cost stays O(n log n) even at N=10,000.
-> See the [FenwickBuilder speedup table](#fenwicktreeselector--fenwickselectorbundlefactory) below.
+> See the [FenwickBuilder speedup table](#fenwicktreeselector--fenwickselectorbundlefactory--default-for-boxpool) below.
 
 ### Complexity reference
 
@@ -634,7 +634,7 @@ carry the item type through static analysis.
 
 ## Requirements
 
-- PHP 8.3+
+- PHP 8.3+ (tested on 8.3, 8.4, 8.5 and 8.6)
 - No runtime dependencies
 
 ## License

@@ -424,7 +424,7 @@ $pool = BoxPool::of($items, static fn (array $i): int => $i['weight'], static fn
 
 > **高負荷・大規模 N？** `BoxPool` なら `FenwickSelectorBundleFactory` が正解です。
 > アイテム枯渇のたびにかかるコストが O(log n) になり、N=10,000 でも全抽選コストが O(n log n) に収まります。
-> 後述の [FenwickBuilder 高速化表](#fenwicktreeselector--fenwickselectorbundlefactory) を参照してください。
+> 後述の [FenwickBuilder 高速化表](#fenwicktreeselector--fenwickselectorbundlefactory--boxpool-のデフォルト) を参照してください。
 
 ### 計算量早見表
 
@@ -625,7 +625,7 @@ $item = $pool->draw(); // PHPStan は array{name: string, weight: int} と推論
 
 ## 要件
 
-- PHP 8.3+
+- PHP 8.3+（8.3 / 8.4 / 8.5 / 8.6 でテスト済み）
 - 実行時依存なし
 
 ## ライセンス
